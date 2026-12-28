@@ -1,4 +1,4 @@
-export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/avishrakshe/Rahi';
+﻿export const REPO_URL = process.env.NEXT_PUBLIC_REPO_URL ?? 'https://github.com/Shivamyadav13/Rahi';
 
 /**
  * The Android app. GitHub's "latest/download" URL always serves the newest release, as long as
