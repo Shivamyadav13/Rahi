@@ -1,0 +1,38 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_url:
+        description: 'Your live API address, e.g. https://your-site.vercel.app/api'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      RAHI_API_URL: ${{ inputs.api_url }}
+      NEXT_PUBLIC_REPO_URL: https://github.com/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile
+      - name: Point the story-site link at the same deployment
+        run: echo "RAHI_SITE_URL=${RAHI_API_URL%/api}" >> "$GITHUB_ENV"
+      - run: chmod +x apps/web/android/gradlew
+      - run: pnpm --filter @rahi/web mobile:apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Rahi-apk
+          path: release/*.apk

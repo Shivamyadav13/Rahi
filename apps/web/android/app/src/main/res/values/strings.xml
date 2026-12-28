@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="title_activity_main">Rahi</string>
+    <string name="package_name">com.rahi.app</string>
+    <string name="custom_url_scheme">com.rahi.app</string>
+</resources>
