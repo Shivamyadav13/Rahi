@@ -1,0 +1,62 @@
+{
+  "places": [
+    {
+      "id": "junagarh-fort",
+      "qid": "",
+      "name": "Junagarh Fort",
+      "nameGu": null,
+      "kind": "fort",
+      "cityId": "bikaner",
+      "hidden": false,
+      "lat": 28.0219,
+      "lng": 73.3183,
+      "popularity": 20,
+      "description": "Fort in Bikaner",
+      "summary": "A large fort built between 1589 and 1594 under Raja Rai Singh, with painted palaces inside and the modern city grown around it.",
+      "wikipedia": null,
+      "photos": [
+        {
+          "title": "20191212 Junagarh Fort, Bikaner, India 1524 8206",
+          "w": 5460,
+          "h": 3631,
+          "small": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg/960px-20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg",
+          "large": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg/1920px-20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg",
+          "full": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg/3840px-20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg",
+          "author": "Jakub Hałun",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:20191212_Junagarh_Fort%2C_Bikaner%2C_India_1524_8206.jpg"
+        }
+      ]
+    },
+    {
+      "id": "lalgarh-palace",
+      "qid": "",
+      "name": "Lalgarh Palace",
+      "nameGu": null,
+      "kind": "palace",
+      "cityId": "bikaner",
+      "hidden": false,
+      "lat": 28.041,
+      "lng": 73.3316,
+      "popularity": 10,
+      "description": "Palace in Bikaner",
+      "summary": "A palace built for Maharaja Ganga Singh in the early twentieth century; part of it now serves as a hotel.",
+      "wikipedia": null,
+      "photos": [
+        {
+          "title": "Lalgarh palace bikaner",
+          "w": 950,
+          "h": 535,
+          "small": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lalgarh_palace_bikaner.jpg",
+          "large": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lalgarh_palace_bikaner.jpg",
+          "full": "https://upload.wikimedia.org/wikipedia/commons/5/51/Lalgarh_palace_bikaner.jpg",
+          "author": "Madelon van de Water Noledam",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Lalgarh_palace_bikaner.jpg"
+        }
+      ]
+    }
+  ]
+}
