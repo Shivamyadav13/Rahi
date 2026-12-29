@@ -1,0 +1,9 @@
+# Rahi (powered by CG Groups)
+
+> A journey planner for places in India that suggests a less crowded time and way to travel.
+
+Cities include Delhi NCR, Mathura, Sehore, Bikaner, and cities in Gujarat and Maharashtra.
+Crowd levels, fares and travel times are estimates, not live measurements.
+
+- [Planner](https://rahi-cg.vercel.app/app/): plan a trip and see how busy a place is likely to be
+- [About](https://rahi-cg.vercel.app/): how Rahi works

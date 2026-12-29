@@ -4,6 +4,16 @@ import { fontVariables } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://rahi-cg.vercel.app'),
+  keywords: [
+    'Rahi',
+    'crowd aware trip planner',
+    'India travel',
+    'less crowded places',
+    'CG Groups',
+  ],
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION },
+  twitter: { card: 'summary', images: ['/icons/icon-512.png'] },
   title: 'Rahi — Go where you love. Skip the rush.',
   description:
     'Rahi helps you discover places, understand crowd patterns and plan better journeys at your own pace.',
@@ -22,6 +32,8 @@ export const metadata: Metadata = {
     description:
       'Be the one who didn’t. Discover places, understand the crowd and make every outing feel more yours.',
     type: 'website',
+    siteName: 'Rahi',
+    images: ['/icons/icon-512.png'],
   },
 };
 
