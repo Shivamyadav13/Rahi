@@ -6,6 +6,7 @@ import { PLACES } from './places';
 export { CITIES } from './cities';
 export { CORRIDORS } from './corridors';
 export { PLACES } from './places';
+export { NCR_CITY_IDS, travelArea } from './ncr';
 export { PROFILES, HOURS, gaussianCurve, closedOutside, type Peak } from './curves';
 export { holidaysFor } from './holidays';
 export {

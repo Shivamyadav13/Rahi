@@ -1,5 +1,6 @@
 'use client';
 
+import { travelArea } from '@rahi/data/ncr';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -194,6 +195,16 @@ function AppShell() {
   const update = useAppUpdate();
   const cities = useAsync(() => api.cities(), []);
   const places = useAsync(() => api.places(search.cityId), [search.cityId]);
+  // In Delhi NCR the destination may be in a neighbouring city.
+  const around = useAsync(
+    () =>
+      Promise.all(
+        travelArea(search.cityId)
+          .filter((id) => id !== search.cityId)
+          .map((id) => api.places(id)),
+      ),
+    [search.cityId],
+  );
   const now = useAsync(() => api.map(search.cityId, 1), [search.cityId]);
 
   const offered = useMemo(
@@ -242,6 +253,19 @@ function AppShell() {
   const besideMe =
     point !== null && (search.cityId === nearest?.id || search.cityId === neighbour?.id);
   const placesData = places.state.status === 'success' ? places.state.data : null;
+  const otherIds = travelArea(search.cityId).filter((id) => id !== search.cityId);
+  const planPlaces = placesData && {
+    ...placesData,
+    places: [
+      ...placesData.places,
+      ...(around.state.status === 'success' ? around.state.data : []).flatMap((other, i) =>
+        other.places.map((p) => ({
+          ...p,
+          name: `${p.name} · ${offered.find((c) => c.id === otherIds[i])?.name ?? ''}`,
+        })),
+      ),
+    ],
+  };
 
   // Hidden gems for the nudges: of this city and, near a border, of the one next door.
   const besideId = besideMe
@@ -320,7 +344,7 @@ function AppShell() {
 
   async function findJourney() {
     if (search.origin.point === null) return;
-    const destination = placesData?.places.find((p) => p.id === search.destinationId);
+    const destination = planPlaces?.places.find((p) => p.id === search.destinationId);
     const trip: Trip | null = destination
       ? {
           cityId: search.cityId,
@@ -397,7 +421,7 @@ function AppShell() {
       <>
         <SearchForm
           cities={offered}
-          places={placesData}
+          places={planPlaces ?? placesData}
           value={search}
           onChange={setSearch}
           onSubmit={findJourney}

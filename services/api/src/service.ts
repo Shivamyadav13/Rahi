@@ -32,6 +32,7 @@ import {
   type TrafficEstimate,
 } from '@rahi/core';
 import {
+  travelArea,
   CITIES,
   corridorsIn,
   getCity,
@@ -262,10 +263,16 @@ export function createService({
     if (!city || city.status === 'coming_soon')
       throw notFound(`Rahi is not live in "${body.cityId}" yet.`);
     const destination = getPlace(body.destinationId);
-    if (!destination || destination.cityId !== city.id) {
+    const area = travelArea(city.id);
+    if (!destination || !area.includes(destination.cityId)) {
       throw notFound(`No destination "${body.destinationId}" in ${city.name}.`);
     }
-    if (haversineKm(body.origin, city) > ORIGIN_MAX_KM) {
+    if (
+      !area.some((id) => {
+        const near = getCity(id);
+        return near && haversineKm(body.origin, near) <= ORIGIN_MAX_KM;
+      })
+    ) {
       throw badRequest('origin_out_of_city', `Your starting point is outside ${city.name}.`);
     }
     const current = currentSlot();
@@ -280,7 +287,8 @@ export function createService({
     const desired = ahead < 0 ? current : body.desired;
 
     const modes = body.modes ?? DEFAULT_MODES;
-    const plan = planRoutes(body.origin, destination, corridorsIn(city.id), modes);
+    const corridors = area.flatMap((id) => corridorsIn(id));
+    const plan = planRoutes(body.origin, destination, corridors, modes);
     const departures = departureSlots(desired, current, body.flexMins);
     const first = departures[0] as SlotKey;
     const span = slotsBetween(first, departures[departures.length - 1] as SlotKey) + 8; // + 4 h of travel
