@@ -2,16 +2,17 @@
 
 import { slotDate } from '@rahi/core';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowLeft, CalendarDays, Check, CloudRain } from 'lucide-react';
+import { ArrowLeft, CalendarDays, Check, CloudRain, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { CrowdChip } from '@/components/ui/CrowdChip';
 import { Ticket } from '@/components/ui/Ticket';
 import { api, ApiError, type JourneyResponse, type OptionView } from '@/lib/api';
 import { deviceId } from '@/lib/device';
 import { handoffsFor, type Trip } from '@/lib/handoff';
-import { arrivalLabel, duration, pct, timeLabel } from '@/lib/format';
+import { arrivalLabel, dateLabel, duration, pct, timeLabel } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { crowdLabelKey, levelLabelKey } from '@/lib/modes';
+import { whatsappUrl } from '@/lib/share';
 import styles from './app.module.css';
 import { DayTimeline } from './DayTimeline';
 import { HandoffLinks } from './Handoff';
@@ -287,6 +288,23 @@ export function JourneyResult({
             >
               {showTimes ? t('result.hideTimes') : t('result.otherTimes')}
             </button>
+            <a
+              className="btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={whatsappUrl([
+                t('share.title', { place: destination.name }),
+                `${dateLabel(suggestion.depart)} · ${t('ticket.leave', { time: timeLabel(suggestion.depart) })} · ${t(`mode.${suggestion.mode}`)}`,
+                suggestion.boardStop && suggestion.alightStop
+                  ? t('ticket.board', { from: suggestion.boardStop, to: suggestion.alightStop })
+                  : null,
+                `${t('label.reach')}: ${arrivalLabel(suggestion.depart, suggestion.totalMins)}`,
+                `${t('option.crowdThere')}: ${pct(suggestion.destinationCrowd)}`,
+              ])}
+            >
+              <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
+              {t('share.whatsapp')}
+            </a>
           </div>
           <p className={styles.status} role="status" aria-live="polite">
             {going === 'done' ? t('result.goingDone') : null}
