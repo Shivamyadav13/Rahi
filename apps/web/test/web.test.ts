@@ -40,12 +40,22 @@ describe('region', () => {
       expect.arrayContaining([DEFAULT_CITY, 'ahmedabad', 'mumbai']),
     );
     expect(new Set(offered.map((c) => c.state))).toEqual(
-      new Set(['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Rajasthan', 'Delhi', 'Haryana']),
+      new Set([
+        'Gujarat',
+        'Maharashtra',
+        'Uttar Pradesh',
+        'Rajasthan',
+        'Delhi',
+        'Haryana',
+        'Madhya Pradesh',
+      ]),
     );
     for (const c of offered) {
       const region = ['Uttar Pradesh', 'Delhi', 'Haryana'].includes(c.state)
         ? 'ncr'
-        : c.state.toLowerCase();
+        : c.state === 'Madhya Pradesh'
+          ? 'mp'
+          : c.state.toLowerCase();
       expect(regionOf(c.id), c.id).toBe(region);
     }
   });

@@ -163,6 +163,15 @@ export const CITIES: readonly City[] = [
     status: 'starter',
   },
   {
+    id: 'sehore',
+    name: 'Sehore',
+    state: 'Madhya Pradesh',
+    lat: 23.2,
+    lng: 77.085,
+    modes: ['road'],
+    status: 'starter',
+  },
+  {
     id: 'delhi',
     name: 'Delhi',
     state: 'Delhi',

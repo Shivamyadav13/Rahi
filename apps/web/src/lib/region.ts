@@ -1,7 +1,7 @@
 /** Rahi covers Gujarat, Maharashtra, Ghaziabad and Bikaner. Other cities stay in the data and API but are not offered. */
 export const DEFAULT_CITY = 'vadodara';
 
-export type Region = 'gujarat' | 'maharashtra' | 'ncr' | 'rajasthan';
+export type Region = 'gujarat' | 'maharashtra' | 'ncr' | 'rajasthan' | 'mp';
 
 /** Gujarat's cities, by id; every other city the app offers is in Maharashtra (a test checks). */
 const GUJARAT = new Set([
@@ -58,6 +58,7 @@ const NCR = new Set([
 const RAJASTHAN = new Set(['bikaner']);
 
 export const regionOf = (cityId: string): Region => {
+  if (cityId === 'sehore') return 'mp';
   if (RAJASTHAN.has(cityId)) return 'rajasthan';
   if (NCR.has(cityId)) return 'ncr';
   return GUJARAT.has(cityId) ? 'gujarat' : 'maharashtra';
@@ -66,9 +67,15 @@ export const regionOf = (cityId: string): Region => {
 export function isOffered(city: { state: string; status: string }): boolean {
   return (
     city.status !== 'coming_soon' &&
-    ['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Rajasthan', 'Delhi', 'Haryana'].includes(
-      city.state,
-    )
+    [
+      'Gujarat',
+      'Maharashtra',
+      'Uttar Pradesh',
+      'Rajasthan',
+      'Delhi',
+      'Haryana',
+      'Madhya Pradesh',
+    ].includes(city.state)
   );
 }
 
@@ -87,6 +94,7 @@ const REGION_TAGS: Record<Region, readonly string[]> = {
   maharashtra: ['hiddengemsofmaharashtra', 'unexploredmaharashtra'],
   ncr: [],
   rajasthan: [],
+  mp: [],
 };
 /** Some regions share one hashtag between their cities. */
 const KONKAN = new Set(['alibag', 'raigad', 'dapoli', 'ratnagiri', 'sindhudurg']);

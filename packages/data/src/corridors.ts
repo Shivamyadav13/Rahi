@@ -695,6 +695,11 @@ export const CORRIDORS: readonly Corridor[] = [
     s('Shri Krishna Janmabhoomi', 27.505, 77.67),
     s('Dwarkadhish Temple', 27.508, 77.684),
   ]),
+  road('sehore', 'road-sehore-main', 'Sehore main road', [
+    s('Sehore Bus Stand', 23.201, 77.085),
+    s('Sehore Station', 23.205, 77.083),
+    s('Chintaman Ganesh turn', 23.214, 77.07),
+  ]),
   road('delhi', 'road-delhi-ring', 'Ring Road', [
     s('AIIMS', 28.568, 77.209),
     s('Lajpat Nagar', 28.571, 77.243),

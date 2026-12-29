@@ -58,9 +58,15 @@ export function CityPicker({
     .sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live'));
   // The state of the city on screen comes first.
   const here = cities.find((c) => c.id === value)?.state;
-  const states = ['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Delhi', 'Haryana', 'Rajasthan'].sort(
-    (a, b) => Number(b === here) - Number(a === here),
-  );
+  const states = [
+    'Gujarat',
+    'Maharashtra',
+    'Uttar Pradesh',
+    'Delhi',
+    'Haryana',
+    'Madhya Pradesh',
+    'Rajasthan',
+  ].sort((a, b) => Number(b === here) - Number(a === here));
 
   return (
     <>
@@ -131,6 +137,7 @@ export function CityPicker({
                       'Uttar Pradesh': 'city.uttarPradesh',
                       Delhi: 'city.delhi',
                       Haryana: 'city.haryana',
+                      'Madhya Pradesh': 'city.madhyaPradesh',
                       Rajasthan: 'city.rajasthan',
                     } as const
                   )[state as 'Delhi'],

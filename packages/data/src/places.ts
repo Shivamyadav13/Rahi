@@ -74,6 +74,14 @@ const rows = (list: readonly Row[]): PlaceSeed[] =>
 
 /** More destinations, added in the compact form. Coordinates are the main entrance or centre. */
 const MORE: Record<string, readonly Row[]> = {
+  // Coordinates are approximate.
+  sehore: [
+    ['chintaman-ganesh-sehore', 'Chintaman Ganesh Temple', 'temple', 23.216, 77.065, 300, 26],
+    ['chain-singh-chhatri', 'Kunwar Chain Singh Cenotaphs', 'heritage', 23.19, 77.07, 200, 8],
+    ['all-saints-church-sehore', 'All Saints’ Church', 'heritage', 23.196, 77.09, 180, 8],
+    ['kubereshwar-dham', 'Kubereshwar Dham', 'temple', 23.17, 77.03, 400, 30],
+    ['sehore-station', 'Sehore Railway Station', 'station', 23.205, 77.083, 400, 18],
+  ],
   noida: [
     ['okhla-bird-sanctuary', 'Okhla Bird Sanctuary', 'nature', 28.564, 77.303, 300, 20],
     ['dlf-mall-noida', 'DLF Mall of India', 'mall', 28.5677, 77.321, 300, 20],
