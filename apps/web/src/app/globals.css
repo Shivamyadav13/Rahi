@@ -483,3 +483,15 @@ body:has(.app-theme)::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* Bold theme: indigo ink, electric violet actions, marigold highlights. */
+.app-theme.app-theme {
+  --primary: #4b2ee8;
+  --primary-2: #3a1fc4;
+  --primary-soft: #eeeaff;
+  --black: #170f3d;
+  --black-2: #2d2266;
+  --surface-2: #f4f2ff;
+  --line: #e4e0f7;
+  --radius: 14px;
+}

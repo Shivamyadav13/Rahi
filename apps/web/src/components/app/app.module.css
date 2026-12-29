@@ -3281,3 +3281,38 @@
   line-height: 1.2;
   opacity: 0.65;
 }
+
+/* Bold theme: the city name is the poster. */
+.greeting {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 24px;
+  padding: 22px 20px;
+  border-bottom: 8px solid #ffb703;
+}
+.greeting * {
+  color: #fff !important;
+}
+.screenTitle {
+  font-size: clamp(2.7rem, 13vw, 3.8rem);
+  font-weight: 800;
+  line-height: 0.98;
+}
+.chip {
+  border-width: 2px;
+  font-weight: 700;
+}
+.tabs {
+  background: var(--black);
+}
+.tabPill {
+  background: #ffb703;
+  box-shadow: none;
+}
+.tabOn {
+  color: #170f3d !important;
+}
+.logoMark {
+  background: var(--black);
+  color: #ffb703;
+}

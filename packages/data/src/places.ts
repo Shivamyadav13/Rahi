@@ -74,6 +74,45 @@ const rows = (list: readonly Row[]): PlaceSeed[] =>
 
 /** More destinations, added in the compact form. Coordinates are the main entrance or centre. */
 const MORE: Record<string, readonly Row[]> = {
+  noida: [
+    ['okhla-bird-sanctuary', 'Okhla Bird Sanctuary', 'nature', 28.564, 77.303, 300, 20],
+    ['dlf-mall-noida', 'DLF Mall of India', 'mall', 28.5677, 77.321, 300, 20],
+    [
+      'botanical-garden-noida',
+      'Botanical Garden of Indian Republic',
+      'park',
+      28.564,
+      77.334,
+      300,
+      20,
+    ],
+  ],
+  'greater-noida': [
+    ['pari-chowk', 'Pari Chowk', 'heritage', 28.465, 77.511, 300, 20],
+    ['surajpur-wetland', 'Surajpur Wetland', 'nature', 28.525, 77.497, 300, 20],
+    ['india-expo-mart', 'India Expo Mart', 'heritage', 28.462, 77.498, 300, 20],
+  ],
+  gurugram: [
+    ['kingdom-of-dreams-leisure-valley', 'Leisure Valley Park', 'park', 28.47, 77.068, 300, 20],
+    ['cyber-hub', 'DLF Cyber Hub', 'market', 28.495, 77.089, 300, 20],
+    ['sheetla-mata-mandir', 'Sheetla Mata Mandir', 'temple', 28.475, 77.037, 300, 20],
+    ['sultanpur-national-park', 'Sultanpur National Park', 'nature', 28.466, 76.891, 300, 20],
+  ],
+  faridabad: [
+    ['surajkund', 'Surajkund', 'heritage', 28.483, 77.283, 300, 20],
+    ['badkhal-lake', 'Badkhal Lake', 'lake', 28.415, 77.278, 300, 20],
+    ['iskcon-faridabad', 'ISKCON Faridabad', 'temple', 28.405, 77.33, 300, 20],
+  ],
+  mathura: [
+    ['krishna-janmabhoomi', 'Shri Krishna Janmabhoomi', 'temple', 27.505, 77.67, 300, 20],
+    ['dwarkadhish-mathura', 'Dwarkadhish Temple', 'temple', 27.508, 77.684, 300, 20],
+    ['vishram-ghat', 'Vishram Ghat', 'heritage', 27.504, 77.685, 300, 20],
+    ['banke-bihari', 'Banke Bihari Temple, Vrindavan', 'temple', 27.581, 77.69, 300, 20],
+    ['prem-mandir', 'Prem Mandir, Vrindavan', 'temple', 27.572, 77.672, 300, 20],
+    ['iskcon-vrindavan', 'ISKCON Vrindavan', 'temple', 27.573, 77.677, 300, 20],
+    ['govardhan-hill', 'Govardhan Hill', 'nature', 27.498, 77.464, 300, 20],
+    ['mathura-junction', 'Mathura Junction', 'station', 27.479, 77.673, 300, 20],
+  ],
   // Coordinates are approximate.
   bikaner: [
     ['junagarh-fort', 'Junagarh Fort', 'fort', 28.0219, 73.3183, 360, 30],

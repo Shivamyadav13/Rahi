@@ -670,6 +670,31 @@ export const CORRIDORS: readonly Corridor[] = [
     s('Nal', 28.07, 73.21),
     s('Gajner', 27.948, 73.05),
   ]),
+  road('noida', 'road-noida-main', 'Noida main route', [
+    s('Noida centre', 28.57, 77.32),
+    s('Okhla Bird Sanctuary', 28.564, 77.303),
+    s('DLF Mall of India', 28.5677, 77.321),
+  ]),
+  road('greater-noida', 'road-greater-noida-main', 'Greater Noida main route', [
+    s('Greater Noida centre', 28.474, 77.504),
+    s('Pari Chowk', 28.465, 77.511),
+    s('Surajpur Wetland', 28.525, 77.497),
+  ]),
+  road('gurugram', 'road-gurugram-main', 'Gurugram main route', [
+    s('Gurugram centre', 28.4595, 77.0266),
+    s('Leisure Valley Park', 28.47, 77.068),
+    s('DLF Cyber Hub', 28.495, 77.089),
+  ]),
+  road('faridabad', 'road-faridabad-main', 'Faridabad main route', [
+    s('Faridabad centre', 28.4089, 77.3178),
+    s('Surajkund', 28.483, 77.283),
+    s('Badkhal Lake', 28.415, 77.278),
+  ]),
+  road('mathura', 'road-mathura-main', 'Mathura & Vrindavan main route', [
+    s('Mathura & Vrindavan centre', 27.4924, 77.6737),
+    s('Shri Krishna Janmabhoomi', 27.505, 77.67),
+    s('Dwarkadhish Temple', 27.508, 77.684),
+  ]),
   road('delhi', 'road-delhi-ring', 'Ring Road', [
     s('AIIMS', 28.568, 77.209),
     s('Lajpat Nagar', 28.571, 77.243),

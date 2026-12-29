@@ -58,7 +58,7 @@ export function CityPicker({
     .sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live'));
   // The state of the city on screen comes first.
   const here = cities.find((c) => c.id === value)?.state;
-  const states = ['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Rajasthan'].sort(
+  const states = ['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Delhi', 'Haryana', 'Rajasthan'].sort(
     (a, b) => Number(b === here) - Number(a === here),
   );
 
@@ -123,13 +123,18 @@ export function CityPicker({
           return list.length === 0 ? null : (
             <section key={state}>
               <h3 className={styles.nearHead}>
-                {state === 'Gujarat'
-                  ? t('city.gujarat')
-                  : state === 'Maharashtra'
-                    ? t('city.maharashtra')
-                    : state === 'Rajasthan'
-                      ? t('city.rajasthan')
-                      : t('city.uttarPradesh')}
+                {t(
+                  (
+                    {
+                      Gujarat: 'city.gujarat',
+                      Maharashtra: 'city.maharashtra',
+                      'Uttar Pradesh': 'city.uttarPradesh',
+                      Delhi: 'city.delhi',
+                      Haryana: 'city.haryana',
+                      Rajasthan: 'city.rajasthan',
+                    } as const
+                  )[state as 'Delhi'],
+                )}
               </h3>
               <div className={styles.cityGrid}>
                 {list.map((c) => (

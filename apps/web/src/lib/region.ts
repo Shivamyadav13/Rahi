@@ -46,7 +46,15 @@ const GUJARAT = new Set([
   'dholavira',
 ]);
 
-const NCR = new Set(['ghaziabad']);
+const NCR = new Set([
+  'ghaziabad',
+  'delhi',
+  'mathura',
+  'noida',
+  'greater-noida',
+  'gurugram',
+  'faridabad',
+]);
 const RAJASTHAN = new Set(['bikaner']);
 
 export const regionOf = (cityId: string): Region => {
@@ -58,7 +66,9 @@ export const regionOf = (cityId: string): Region => {
 export function isOffered(city: { state: string; status: string }): boolean {
   return (
     city.status !== 'coming_soon' &&
-    ['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Rajasthan'].includes(city.state)
+    ['Gujarat', 'Maharashtra', 'Uttar Pradesh', 'Rajasthan', 'Delhi', 'Haryana'].includes(
+      city.state,
+    )
   );
 }
 
