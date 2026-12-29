@@ -47,6 +47,7 @@ const GUJARAT = new Set([
 ]);
 
 const NCR = new Set([
+  'jhansi',
   'ghaziabad',
   'delhi',
   'mathura',

@@ -172,6 +172,15 @@ export const CITIES: readonly City[] = [
     status: 'starter',
   },
   {
+    id: 'jhansi',
+    name: 'Jhansi',
+    state: 'Uttar Pradesh',
+    lat: 25.4484,
+    lng: 78.5685,
+    modes: ['road'],
+    status: 'starter',
+  },
+  {
     id: 'delhi',
     name: 'Delhi',
     state: 'Delhi',
