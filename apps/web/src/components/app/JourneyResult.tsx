@@ -13,6 +13,7 @@ import { arrivalLabel, dateLabel, duration, pct, timeLabel } from '@/lib/format'
 import { useI18n } from '@/lib/i18n';
 import { crowdLabelKey, levelLabelKey } from '@/lib/modes';
 import { whatsappUrl } from '@/lib/share';
+import { TripExtras } from './TripExtras';
 import styles from './app.module.css';
 import { DayTimeline } from './DayTimeline';
 import { HandoffLinks } from './Handoff';
@@ -266,6 +267,7 @@ export function JourneyResult({
             <p className={styles.hint}>{t('handoff.note')}</p>
           ) : null}
           <p className={styles.hint}>{t('result.why')}</p>
+          <TripExtras place={destination.name} mode={suggestion.mode} km={result.distanceKm} />
           <div className={styles.actions}>
             <button
               type="button"

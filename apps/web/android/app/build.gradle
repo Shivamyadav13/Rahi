@@ -15,8 +15,8 @@ android {
         applicationId "com.rahi.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 18
-        versionName "1.5.6"
+        versionCode 19
+        versionName "1.5.7"
         resValue "string", "app_name", "Rahi"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {

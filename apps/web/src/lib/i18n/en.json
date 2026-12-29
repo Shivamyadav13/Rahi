@@ -1,4 +1,12 @@
 {
+  "extras.cost": "Estimated cost",
+  "extras.costNote": "Rough one-way estimate, not a ticket price",
+  "extras.nearby": "Find nearby",
+  "extras.toilets": "Toilets",
+  "extras.parking": "Parking",
+  "extras.water": "Water",
+  "extras.food": "Food",
+  "extras.atm": "ATM",
   "city.delhi": "Delhi",
   "city.haryana": "Haryana",
   "share.whatsapp": "Share on WhatsApp",

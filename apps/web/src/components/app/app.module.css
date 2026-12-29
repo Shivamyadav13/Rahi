@@ -3316,3 +3316,36 @@
   background: var(--black);
   color: #ffb703;
 }
+
+.extras {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+.fare {
+  display: grid;
+  padding: 18px;
+  border-radius: 20px;
+  background: #ffb703;
+  color: #170f3d;
+}
+.fare strong {
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+.nearby {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 10px;
+}
+.nearby a {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 14px 8px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  color: var(--primary);
+  font-weight: 700;
+  text-align: center;
+}

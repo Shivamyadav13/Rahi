@@ -1,4 +1,12 @@
 {
+  "extras.cost": "अनुमानित खर्च",
+  "extras.costNote": "एक तरफ़ का मोटा अनुमान, टिकट का दाम नहीं",
+  "extras.nearby": "आस-पास खोजें",
+  "extras.toilets": "शौचालय",
+  "extras.parking": "पार्किंग",
+  "extras.water": "पानी",
+  "extras.food": "खाना",
+  "extras.atm": "एटीएम",
   "city.delhi": "दिल्ली",
   "city.haryana": "हरियाणा",
   "share.whatsapp": "WhatsApp पर भेजें",

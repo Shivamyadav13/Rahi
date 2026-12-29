@@ -364,6 +364,15 @@ export function HiddenScreen({
           #{tag}
           <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
         </a>
+        <a
+          className={styles.linkBtn}
+          href={`https://www.pinterest.com/search/pins/?q=${encodeURIComponent(`${cityName} hidden gems`)}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Pinterest
+          <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+        </a>
         {from ? (
           <p className={styles.hint}>{t('reels.nearest')}</p>
         ) : reels[0]?.reel.cityId !== cityId ? (
