@@ -1,6 +1,4 @@
 'use client';
-
-import { travelArea } from '@rahi/data/ncr';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -195,16 +193,10 @@ function AppShell() {
   const update = useAppUpdate();
   const cities = useAsync(() => api.cities(), []);
   const places = useAsync(() => api.places(search.cityId), [search.cityId]);
-  // In Delhi NCR the destination may be in a neighbouring city.
-  const around = useAsync(
-    () =>
-      Promise.all(
-        travelArea(search.cityId)
-          .filter((id) => id !== search.cityId)
-          .map((id) => api.places(id)),
-      ),
-    [search.cityId],
-  );
+  // The destination may be in another city; '' means the city on screen.
+  const [toCity, setToCity] = useState('');
+  const destCity = toCity || search.cityId;
+  const away = useAsync(() => api.places(destCity), [destCity]);
   const now = useAsync(() => api.map(search.cityId, 1), [search.cityId]);
 
   const offered = useMemo(
@@ -253,18 +245,10 @@ function AppShell() {
   const besideMe =
     point !== null && (search.cityId === nearest?.id || search.cityId === neighbour?.id);
   const placesData = places.state.status === 'success' ? places.state.data : null;
-  const otherIds = travelArea(search.cityId).filter((id) => id !== search.cityId);
+  const awayData = away.state.status === 'success' ? away.state.data : null;
   const planPlaces = placesData && {
     ...placesData,
-    places: [
-      ...placesData.places,
-      ...(around.state.status === 'success' ? around.state.data : []).flatMap((other, i) =>
-        other.places.map((p) => ({
-          ...p,
-          name: `${p.name} · ${offered.find((c) => c.id === otherIds[i])?.name ?? ''}`,
-        })),
-      ),
-    ],
+    places: destCity === search.cityId ? placesData.places : (awayData?.places ?? []),
   };
 
   // Hidden gems for the nudges: of this city and, near a border, of the one next door.
@@ -384,6 +368,7 @@ function AppShell() {
   /** "Plan a trip here" from a place page or the map; the place may be in a neighbouring city. */
   function planTo(placeId: string, cityId: string | null = null) {
     if (cityId && cityId !== search.cityId) pickCity(cityId);
+    setToCity('');
     setSearch((s) => ({ ...s, destinationId: placeId }));
     clearJourney();
     setDetail(null);
@@ -420,6 +405,11 @@ function AppShell() {
     return (
       <>
         <SearchForm
+          toCity={destCity}
+          onToCity={(id) => {
+            setToCity(id);
+            setSearch((now) => ({ ...now, destinationId: '' }));
+          }}
           cities={offered}
           places={planPlaces ?? placesData}
           value={search}

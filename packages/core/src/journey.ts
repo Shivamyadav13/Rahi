@@ -268,10 +268,16 @@ export function planRoutes(
 }
 
 /** Typical-traffic road time: free-flow time stretched by congestion. */
+const CITY_KM = 40;
+const HIGHWAY_KMH = 60;
+
 export function typicalRoadMinutes(km: number, congestion: number): TrafficEstimate {
-  const freeFlowMinutes = (km / ROAD_FREE_FLOW_KMH) * 60;
+  // Traffic slows the city part of a drive; what lies beyond it is highway.
+  const city = (Math.min(km, CITY_KM) / ROAD_FREE_FLOW_KMH) * 60;
+  const highway = (Math.max(0, km - CITY_KM) / HIGHWAY_KMH) * 60;
+  const freeFlowMinutes = city + highway;
   return {
-    minutes: freeFlowMinutes * (1 + ROAD_SLOWDOWN * clamp01(congestion)),
+    minutes: city * (1 + ROAD_SLOWDOWN * clamp01(congestion)) + highway,
     freeFlowMinutes,
     source: 'typical',
   };
@@ -309,8 +315,10 @@ export function tripTiming(
   }
   if (isPersonal(route.mode)) {
     const profile = PERSONAL[route.mode];
-    const free = (route.rideKm / profile.kmh) * 60;
-    const ride = free * (1 + ROAD_SLOWDOWN * profile.traffic * clamp01(congestion));
+    const local = (Math.min(route.rideKm, CITY_KM) / profile.kmh) * 60;
+    const beyond = (Math.max(0, route.rideKm - CITY_KM) / Math.max(profile.kmh, HIGHWAY_KMH)) * 60;
+    const free = local + beyond;
+    const ride = local * (1 + ROAD_SLOWDOWN * profile.traffic * clamp01(congestion)) + beyond;
     return {
       timing: {
         accessMins: 0,

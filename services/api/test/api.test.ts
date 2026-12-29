@@ -139,7 +139,7 @@ describe('POST /journey', () => {
       'origin_out_of_city',
     );
     expect(await code(juhuQuery(1, { cityId: 'kolkata' }))).toBe('not_found');
-    expect(await code(juhuQuery(1, { destinationId: 'cubbon-park' }))).toBe('not_found');
+    expect(await code(juhuQuery(1, { destinationId: 'no-such-place' }))).toBe('not_found');
     expect(await code(juhuQuery(1, { flexMins: 45 }))).toBe('invalid_input');
     expect(await code(juhuQuery(1, { deviceId: 'not-a-uuid' }))).toBe('invalid_input');
     expect(await code(juhuQuery(1, { desired: '2026-11-28T18:15' }))).toBe('invalid_input');

@@ -263,12 +263,14 @@ export function createService({
     if (!city || city.status === 'coming_soon')
       throw notFound(`Rahi is not live in "${body.cityId}" yet.`);
     const destination = getPlace(body.destinationId);
-    const area = travelArea(city.id);
+    // Any open city can be the destination; the start stays in or around the chosen city.
+    const goal = destination && getCity(destination.cityId);
+    const area = [...travelArea(city.id), ...(goal && goal.status !== 'coming_soon' ? [goal.id] : [])];
     if (!destination || !area.includes(destination.cityId)) {
       throw notFound(`No destination "${body.destinationId}" in ${city.name}.`);
     }
     if (
-      !area.some((id) => {
+      !travelArea(city.id).some((id) => {
         const near = getCity(id);
         return near && haversineKm(body.origin, near) <= ORIGIN_MAX_KM;
       })
@@ -287,7 +289,7 @@ export function createService({
     const desired = ahead < 0 ? current : body.desired;
 
     const modes = body.modes ?? DEFAULT_MODES;
-    const corridors = area.flatMap((id) => corridorsIn(id));
+    const corridors = [...new Set([city.id, destination.cityId])].flatMap((id) => corridorsIn(id));
     const plan = planRoutes(body.origin, destination, corridors, modes);
     const departures = departureSlots(desired, current, body.flexMins);
     const first = departures[0] as SlotKey;

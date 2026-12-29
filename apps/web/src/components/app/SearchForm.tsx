@@ -45,6 +45,8 @@ const locate = (): Promise<GeolocationPosition> =>
 export function SearchForm({
   cities,
   places,
+  toCity,
+  onToCity,
   value,
   onChange,
   onSubmit,
@@ -52,6 +54,8 @@ export function SearchForm({
 }: {
   cities: CityRow[];
   places: PlacesResponse;
+  toCity: string;
+  onToCity: (id: string) => void;
   value: SearchState;
   onChange: (next: SearchState) => void;
   onSubmit: () => void;
@@ -172,6 +176,14 @@ export function SearchForm({
             <MapPin size={16} strokeWidth={2.2} />
           </span>
           <div className={styles.routeField}>
+            <label htmlFor="to-city">{t('search.toCity')}</label>
+            <select id="to-city" value={toCity} onChange={(e) => onToCity(e.target.value)}>
+              {cities.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
             <label htmlFor="to">{t('search.to')}</label>
             <select
               id="to"
