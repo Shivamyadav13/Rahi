@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, type MapResponse } from '@/lib/api';
 import { useI18n } from '@/lib/i18n';
 import { distanceLabel } from '@/lib/near';
+import { useAsync } from '@/lib/useAsync';
 import { instagramTagUrl, useSaved } from '@/lib/places';
 import {
   CURATED_REELS,
@@ -334,6 +335,7 @@ export function HiddenScreen({
   const city = cities.find((c) => c.id === cityId);
   const cityName = city?.name ?? '';
   const live = useLiveReels(city);
+  const famous = useAsync(() => api.places(cityId), [cityId]);
   // Taken once: a feed that reorders itself while someone walks would lose their place in it.
   const [from] = useState(() =>
     point ? { point, places: nearMaps.flatMap((m) => m.places) } : null,
@@ -373,6 +375,24 @@ export function HiddenScreen({
           Pinterest
           <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
         </a>
+        {famous.state.status === 'success' ? (
+          <nav className={styles.placeReels} aria-label={t('reels.famous')}>
+            <span>{t('reels.famous')}</span>
+            {famous.state.data.places
+              .filter((p) => p.kind !== 'station')
+              .slice(0, 10)
+              .map((p) => (
+                <a
+                  key={p.id}
+                  href={instagramTagUrl(p.name.toLowerCase().replace(/[^a-z0-9]/g, ''))}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {p.name}
+                </a>
+              ))}
+          </nav>
+        ) : null}
         {from ? (
           <p className={styles.hint}>{t('reels.nearest')}</p>
         ) : reels[0]?.reel.cityId !== cityId ? (

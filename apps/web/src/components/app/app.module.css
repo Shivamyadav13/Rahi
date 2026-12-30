@@ -3349,3 +3349,30 @@
   font-weight: 700;
   text-align: center;
 }
+
+.placeReels {
+  display: flex;
+  flex-basis: 100%;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.placeReels a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffb703;
+  color: #170f3d;
+  font-weight: 700;
+}
+.reelsScreen {
+  grid-template-columns: minmax(0, 1fr);
+}
+.placeReels > span {
+  display: none;
+}
+.reels {
+  height: calc(100dvh - 278px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+}
