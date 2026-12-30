@@ -710,6 +710,56 @@ export const CORRIDORS: readonly Corridor[] = [
     s('Orchha Tigela', 25.395, 78.63),
     s('Orchha', 25.351, 78.642),
   ]),
+  road('agra', 'road-agra-main', 'Agra main route', [
+    s('Agra centre', 27.1767, 78.0081),
+    s('Taj Mahal', 27.1751, 78.0421),
+    s('Agra Fort', 27.1795, 78.0211),
+  ]),
+  road('lucknow', 'road-lucknow-main', 'Lucknow main route', [
+    s('Lucknow centre', 26.8467, 80.9462),
+    s('Bara Imambara', 26.8691, 80.9128),
+    s('Rumi Darwaza', 26.8712, 80.9124),
+  ]),
+  road('varanasi', 'road-varanasi-main', 'Varanasi main route', [
+    s('Varanasi centre', 25.3176, 82.9739),
+    s('Kashi Vishwanath Temple', 25.3109, 83.0107),
+    s('Dashashwamedh Ghat', 25.307, 83.0104),
+  ]),
+  road('prayagraj', 'road-prayagraj-main', 'Prayagraj main route', [
+    s('Prayagraj centre', 25.4358, 81.8463),
+    s('Triveni Sangam', 25.424, 81.886),
+    s('Anand Bhavan', 25.4596, 81.8598),
+  ]),
+  road('ayodhya', 'road-ayodhya-main', 'Ayodhya main route', [
+    s('Ayodhya centre', 26.7922, 82.1998),
+    s('Shri Ram Janmabhoomi Mandir', 26.7956, 82.1943),
+    s('Hanuman Garhi', 26.7953, 82.2018),
+  ]),
+  road('jaipur', 'road-jaipur-main', 'Jaipur main route', [
+    s('Jaipur centre', 26.9124, 75.7873),
+    s('Hawa Mahal', 26.9239, 75.8267),
+    s('Amber Fort', 26.9855, 75.8513),
+  ]),
+  road('jodhpur', 'road-jodhpur-main', 'Jodhpur main route', [
+    s('Jodhpur centre', 26.2389, 73.0243),
+    s('Mehrangarh Fort', 26.2978, 73.0186),
+    s('Jaswant Thada', 26.304, 73.025),
+  ]),
+  road('udaipur', 'road-udaipur-main', 'Udaipur main route', [
+    s('Udaipur centre', 24.5854, 73.7125),
+    s('City Palace Udaipur', 24.576, 73.6835),
+    s('Lake Pichola', 24.572, 73.678),
+  ]),
+  road('jaisalmer', 'road-jaisalmer-main', 'Jaisalmer main route', [
+    s('Jaisalmer centre', 26.9157, 70.9083),
+    s('Jaisalmer Fort', 26.9124, 70.9126),
+    s('Patwon Ki Haveli', 26.9167, 70.914),
+  ]),
+  road('ajmer', 'road-ajmer-main', 'Ajmer & Pushkar main route', [
+    s('Ajmer & Pushkar centre', 26.4499, 74.6399),
+    s('Ajmer Sharif Dargah', 26.4561, 74.6282),
+    s('Ana Sagar Lake', 26.475, 74.624),
+  ]),
   road('delhi', 'road-delhi-ring', 'Ring Road', [
     s('AIIMS', 28.568, 77.209),
     s('Lajpat Nagar', 28.571, 77.243),

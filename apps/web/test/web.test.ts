@@ -156,7 +156,7 @@ describe('near you', () => {
       expect.arrayContaining(['pune', 'lonavala']),
     );
     expect(citiesNear(offered, { lat: 28.67, lng: 77.42 })[0]?.id).toBe('ghaziabad');
-    expect(citiesNear(offered, { lat: 26.91, lng: 75.79 })).toEqual([]);
+    expect(citiesNear(offered, { lat: 12.97, lng: 77.59 })).toEqual([]);
   });
 
   it('changes city only after clearly leaving it', () => {

@@ -74,6 +74,78 @@ const rows = (list: readonly Row[]): PlaceSeed[] =>
 
 /** More destinations, added in the compact form. Coordinates are the main entrance or centre. */
 const MORE: Record<string, readonly Row[]> = {
+  ajmer: [
+    ['ajmer-sharif-dargah', 'Ajmer Sharif Dargah', 'heritage', 26.4561, 74.6282, 300, 20],
+    ['ana-sagar-lake', 'Ana Sagar Lake', 'lake', 26.475, 74.624, 300, 20],
+    ['brahma-temple-pushkar', 'Brahma Temple Pushkar', 'temple', 26.4875, 74.5548, 300, 20],
+    ['pushkar-lake', 'Pushkar Lake', 'lake', 26.4877, 74.555, 300, 20],
+  ],
+  jaisalmer: [
+    ['jaisalmer-fort', 'Jaisalmer Fort', 'fort', 26.9124, 70.9126, 300, 20],
+    ['patwon-ki-haveli', 'Patwon Ki Haveli', 'heritage', 26.9167, 70.914, 300, 20],
+    ['gadisar-lake', 'Gadisar Lake', 'lake', 26.908, 70.92, 300, 20],
+    ['sam-sand-dunes', 'Sam Sand Dunes', 'nature', 26.835, 70.53, 300, 20],
+  ],
+  udaipur: [
+    ['city-palace-udaipur', 'City Palace Udaipur', 'palace', 24.576, 73.6835, 300, 20],
+    ['lake-pichola', 'Lake Pichola', 'lake', 24.572, 73.678, 300, 20],
+    ['fateh-sagar-lake', 'Fateh Sagar Lake', 'lake', 24.601, 73.674, 300, 20],
+    ['sajjangarh-monsoon-palace', 'Sajjangarh Monsoon Palace', 'palace', 24.593, 73.638, 300, 20],
+  ],
+  jodhpur: [
+    ['mehrangarh-fort', 'Mehrangarh Fort', 'fort', 26.2978, 73.0186, 300, 20],
+    ['jaswant-thada', 'Jaswant Thada', 'heritage', 26.304, 73.025, 300, 20],
+    ['umaid-bhawan-palace', 'Umaid Bhawan Palace', 'palace', 26.281, 73.047, 300, 20],
+    ['clock-tower-market', 'Clock Tower Market', 'market', 26.2945, 73.0247, 300, 20],
+  ],
+  jaipur: [
+    ['hawa-mahal', 'Hawa Mahal', 'palace', 26.9239, 75.8267, 300, 20],
+    ['amber-fort', 'Amber Fort', 'fort', 26.9855, 75.8513, 300, 20],
+    ['city-palace-jaipur', 'City Palace Jaipur', 'palace', 26.9258, 75.8237, 300, 20],
+    ['jantar-mantar-jaipur', 'Jantar Mantar Jaipur', 'heritage', 26.9247, 75.8245, 300, 20],
+    ['nahargarh-fort', 'Nahargarh Fort', 'fort', 26.9373, 75.8155, 300, 20],
+  ],
+  ayodhya: [
+    [
+      'shri-ram-janmabhoomi-mandir',
+      'Shri Ram Janmabhoomi Mandir',
+      'temple',
+      26.7956,
+      82.1943,
+      300,
+      20,
+    ],
+    ['hanuman-garhi', 'Hanuman Garhi', 'temple', 26.7953, 82.2018, 300, 20],
+    ['kanak-bhawan', 'Kanak Bhawan', 'temple', 26.798, 82.199, 300, 20],
+    ['saryu-ghat', 'Saryu Ghat', 'heritage', 26.808, 82.205, 300, 20],
+  ],
+  prayagraj: [
+    ['triveni-sangam', 'Triveni Sangam', 'heritage', 25.424, 81.886, 300, 20],
+    ['anand-bhavan', 'Anand Bhavan', 'museum', 25.4596, 81.8598, 300, 20],
+    ['khusro-bagh', 'Khusro Bagh', 'park', 25.4417, 81.822, 300, 20],
+    ['allahabad-fort', 'Allahabad Fort', 'fort', 25.43, 81.876, 300, 20],
+  ],
+  varanasi: [
+    ['kashi-vishwanath-temple', 'Kashi Vishwanath Temple', 'temple', 25.3109, 83.0107, 300, 20],
+    ['dashashwamedh-ghat', 'Dashashwamedh Ghat', 'heritage', 25.307, 83.0104, 300, 20],
+    ['assi-ghat', 'Assi Ghat', 'heritage', 25.2896, 83.0064, 300, 20],
+    ['sarnath', 'Sarnath', 'heritage', 25.3808, 83.022, 300, 20],
+    ['sankat-mochan-temple', 'Sankat Mochan Temple', 'temple', 25.2822, 82.9993, 300, 20],
+  ],
+  lucknow: [
+    ['bara-imambara', 'Bara Imambara', 'monument', 26.8691, 80.9128, 300, 20],
+    ['rumi-darwaza', 'Rumi Darwaza', 'monument', 26.8712, 80.9124, 300, 20],
+    ['hazratganj', 'Hazratganj', 'market', 26.8505, 80.943, 300, 20],
+    ['ambedkar-memorial-park', 'Ambedkar Memorial Park', 'park', 26.846, 80.976, 300, 20],
+    ['british-residency', 'British Residency', 'heritage', 26.8606, 80.9267, 300, 20],
+  ],
+  agra: [
+    ['taj-mahal', 'Taj Mahal', 'monument', 27.1751, 78.0421, 300, 20],
+    ['agra-fort', 'Agra Fort', 'fort', 27.1795, 78.0211, 300, 20],
+    ['itimad-ud-daulah', 'Itimad-ud-Daulah', 'monument', 27.1929, 78.031, 300, 20],
+    ['mehtab-bagh', 'Mehtab Bagh', 'park', 27.18, 78.042, 300, 20],
+    ['fatehpur-sikri', 'Fatehpur Sikri', 'heritage', 27.0945, 77.6679, 300, 20],
+  ],
   // Coordinates are approximate.
   jhansi: [
     ['jhansi-fort', 'Jhansi Fort', 'fort', 25.458, 78.575, 360, 28],
@@ -214,6 +286,12 @@ const MORE: Record<string, readonly Row[]> = {
     ['pune-station', 'Pune Station', 'station', 18.5289, 73.8744, 500, 20],
   ],
   delhi: [
+    ['humayuns-tomb', "Humayun's Tomb", 'monument', 28.5933, 77.2507, 300, 20],
+    ['jama-masjid', 'Jama Masjid', 'heritage', 28.6507, 77.2334, 300, 20],
+    ['gurudwara-bangla-sahib', 'Gurudwara Bangla Sahib', 'temple', 28.6264, 77.2091, 300, 20],
+    ['jantar-mantar-delhi', 'Jantar Mantar Delhi', 'heritage', 28.627, 77.2166, 300, 20],
+    ['national-museum', 'National Museum', 'museum', 28.6118, 77.2195, 300, 20],
+    ['purana-qila', 'Purana Qila', 'fort', 28.6096, 77.2437, 300, 20],
     ['red-fort', 'Red Fort', 'monument', 28.6562, 77.241, 360, 30],
     ['qutub-minar', 'Qutub Minar', 'monument', 28.5245, 77.1855, 320, 26],
     ['lotus-temple', 'Lotus Temple', 'temple', 28.5535, 77.2588, 300, 22],

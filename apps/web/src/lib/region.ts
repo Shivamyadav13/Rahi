@@ -47,6 +47,11 @@ const GUJARAT = new Set([
 ]);
 
 const NCR = new Set([
+  'agra',
+  'lucknow',
+  'varanasi',
+  'prayagraj',
+  'ayodhya',
   'jhansi',
   'ghaziabad',
   'delhi',
@@ -56,7 +61,7 @@ const NCR = new Set([
   'gurugram',
   'faridabad',
 ]);
-const RAJASTHAN = new Set(['bikaner']);
+const RAJASTHAN = new Set(['jaipur', 'jodhpur', 'udaipur', 'jaisalmer', 'ajmer', 'bikaner']);
 
 export const regionOf = (cityId: string): Region => {
   if (cityId === 'sehore') return 'mp';
