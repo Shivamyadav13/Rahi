@@ -21,6 +21,7 @@ import {
   type CuratedReel,
 } from '@/lib/reels';
 import { gemTags } from '@/lib/region';
+import { CityShorts, useCityShorts } from './CityShorts';
 import styles from './app.module.css';
 
 /**
@@ -347,6 +348,9 @@ export function HiddenScreen({
       : reelsFor(cityId, all, cities).map((reel) => ({ reel, km: null }));
   }, [cityId, live, cities, from]);
   const { root, active, size } = useFeed(reels.length);
+  const shorts = useCityShorts(cityId);
+  // A city with no reels of its own shows its short videos instead of another city's reels.
+  const useShorts = shorts.length > 0 && !reels.some((r) => r.reel.cityId === cityId);
   const fit = player(size);
   const tag = gemTags(cityId)[0]?.tag ?? 'hiddengem';
 
@@ -393,14 +397,14 @@ export function HiddenScreen({
               ))}
           </nav>
         ) : null}
-        {from ? (
+        {useShorts ? null : from ? (
           <p className={styles.hint}>{t('reels.nearest')}</p>
         ) : reels[0]?.reel.cityId !== cityId ? (
           <p className={styles.hint}>{t('reels.noneHere', { city: cityName })}</p>
         ) : null}
       </div>
-      <div ref={root} className={styles.reels}>
-        {reels.map(({ reel, km }, i) => (
+      <div ref={root} className={styles.reels} style={useShorts ? { display: 'none' } : undefined}>
+        {(useShorts ? [] : reels).map(({ reel, km }, i) => (
           <ReelSlide
             key={reel.code}
             reel={reel}
@@ -414,6 +418,7 @@ export function HiddenScreen({
           />
         ))}
       </div>
+      {useShorts ? <CityShorts key={cityId} videos={shorts} /> : null}
     </section>
   );
 }
