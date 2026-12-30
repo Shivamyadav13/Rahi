@@ -53,6 +53,7 @@ const NCR = new Set([
   'prayagraj',
   'ayodhya',
   'jhansi',
+  'jaunpur',
   'ghaziabad',
   'delhi',
   'mathura',

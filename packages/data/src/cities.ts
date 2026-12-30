@@ -172,6 +172,15 @@ export const CITIES: readonly City[] = [
     status: 'starter',
   },
   {
+    id: 'jaunpur',
+    name: 'Jaunpur',
+    state: 'Uttar Pradesh',
+    lat: 25.7498,
+    lng: 82.6885,
+    modes: ['road'],
+    status: 'starter',
+  },
+  {
     id: 'jhansi',
     name: 'Jhansi',
     state: 'Uttar Pradesh',

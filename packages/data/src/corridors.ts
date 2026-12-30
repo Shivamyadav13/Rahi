@@ -700,6 +700,11 @@ export const CORRIDORS: readonly Corridor[] = [
     s('Sehore Station', 23.205, 77.083),
     s('Chintaman Ganesh turn', 23.214, 77.07),
   ]),
+  road('jaunpur', 'road-jaunpur-city', 'Fort to Chaukiya Dham', [
+    s('Shahi Qila', 25.7498, 82.6885),
+    s('Jaunpur Junction', 25.7612, 82.6993),
+    s('Chaukiya Dham', 25.7653, 82.7182),
+  ]),
   road('jhansi', 'road-jhansi-city', 'Station Road to Fort', [
     s('Jhansi Station', 25.444, 78.553),
     s('Elite Crossing', 25.449, 78.57),

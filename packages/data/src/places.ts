@@ -147,6 +147,13 @@ const MORE: Record<string, readonly Row[]> = {
     ['fatehpur-sikri', 'Fatehpur Sikri', 'heritage', 27.0945, 77.6679, 300, 20],
   ],
   // Coordinates are approximate.
+  jaunpur: [
+    ['shahi-qila-jaunpur', 'Shahi Qila', 'fort', 25.7498, 82.6885, 360, 25],
+    ['shahi-pul-jaunpur', 'Shahi Bridge', 'heritage', 25.749, 82.6846, 250, 18],
+    ['atala-masjid-jaunpur', 'Atala Masjid', 'mosque', 25.7528, 82.6906, 260, 15],
+    ['sheetla-chaukiya-dham', 'Sheetla Chaukiya Dham', 'temple', 25.7653, 82.7182, 400, 35],
+    ['jaunpur-junction', 'Jaunpur Junction', 'station', 25.7612, 82.6993, 600, 30],
+  ],
   jhansi: [
     ['jhansi-fort', 'Jhansi Fort', 'fort', 25.458, 78.575, 360, 28],
     ['rani-mahal-jhansi', 'Rani Mahal', 'palace', 25.455, 78.576, 200, 12],
