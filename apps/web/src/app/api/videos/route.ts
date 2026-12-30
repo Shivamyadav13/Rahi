@@ -35,7 +35,7 @@ export async function GET(request: Request) {
       videoEmbeddable: 'true',
       safeSearch: 'strict',
       maxResults: '25',
-      q: `${city.name} places to visit #shorts`,
+     q: `${city.name} hidden gems #shorts`,
       key,
     });
     const found = await fetch(`${YT}/search?${search}`);
