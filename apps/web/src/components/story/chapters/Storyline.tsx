@@ -103,7 +103,7 @@ function AppChrome({ tab, children, dark }: { tab: Tab; children: ReactNode; dar
   return (
     <div className={`${styles.app} ${dark ? styles.appDark : ''}`}>
       <div className={styles.appHead}>
-        <span className={styles.seal}>ર</span>
+        <img className={styles.seal} src="/icons/icon.svg" alt="" />
         <span className={styles.appWord}>Rahi</span>
         <span className={styles.cityTag}>
           <i />

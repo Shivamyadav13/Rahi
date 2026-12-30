@@ -511,9 +511,7 @@ function AppShell() {
 
   const logo = (
     <>
-      <span className={styles.logoMark} aria-hidden="true">
-        ર
-      </span>
+      <img className={styles.logoMark} src="/icons/icon.svg" alt="" />
       <span className={styles.logoWord}>
         Rahi
         <small className={styles.poweredBy}>Powered by CG Groups</small>

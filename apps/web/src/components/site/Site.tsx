@@ -17,7 +17,7 @@ export function Site() {
     <div className={styles.site}>
       <header className={styles.header}>
         <Link href="/" className={styles.brand} aria-label="Rahi home">
-          <span className={styles.brandIcon}><Compass size={21} strokeWidth={2.3} /></span>
+          <span className={styles.brandIcon}><img src="/icons/icon.svg" alt="" width={38} height={38} /></span>
           <span>rahi<span className={styles.brandDot}>.</span></span>
         </Link>
         <button className={styles.menuButton} aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
@@ -77,7 +77,7 @@ export function Site() {
         </section>
 
         <section className={styles.about} id="about">
-          <div className={styles.aboutMark}><Compass size={38} strokeWidth={1.4} /></div>
+          <div className={styles.aboutMark}><img src="/icons/icon.svg" alt="" width={72} height={72} /></div>
           <div><span className={styles.sectionKicker}>YOUR CITY, A NEW PERSPECTIVE</span><h2>Take the scenic<br /><em>way, every day.</em></h2><p>Whether you are finding a hidden gem or planning a familiar trip, Rahi gives you a clearer picture before you leave.</p><Link href="/app" className={styles.lightButton}>Start exploring <ArrowRight size={17} /></Link></div>
           <div className={styles.aboutStamp}>RAHI<br /><span>GO YOUR WAY</span></div>
         </section>
