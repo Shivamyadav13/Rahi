@@ -245,6 +245,8 @@
   "explore.ticker": "अभी {city} में",
   "city.pick": "शहर चुनें",
   "city.gujarat": "गुजरात",
+  "place.usualNow": "इस समय आम तौर पर",
+  "place.estimated": "Rahi का अनुमान, मापा गया विज़िटर डेटा नहीं।",
   "place.now": "अभी",
   "place.closedNow": "अभी बंद है",
   "place.bestTime": "आज सबसे शांत",

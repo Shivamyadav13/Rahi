@@ -224,6 +224,8 @@
   "explore.changeCity": "Change city",
   "city.pick": "Choose a city",
   "city.gujarat": "Gujarat",
+  "place.usualNow": "Usually at this time",
+  "place.estimated": "Estimated by Rahi, not measured visitor data.",
   "place.now": "Right now",
   "place.closedNow": "Closed now",
   "place.bestTime": "Quietest today",

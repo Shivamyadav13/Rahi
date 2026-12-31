@@ -18,19 +18,20 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { ErrorState, Loading } from '@/components/ui/States';
 import { api, type Photo } from '@/lib/api';
+import { venueClock } from '@/lib/busyness';
 import { clockLabel, LEVEL_COLOR, pct, timeLabel } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { directionsUrl, instagramTagUrl, sharePlace, useSaved } from '@/lib/places';
 import { useAsync } from '@/lib/useAsync';
-import { Busyness } from './Busyness';
+import { Busyness, useBusyness } from './Busyness';
 import styles from './app.module.css';
 import { DayTimeline } from './DayTimeline';
 import { KindIcon } from './icons';
 import { reveal, spring } from './motion';
 
-/** "Quietest today" only looks at hours people go out: 6 AM to 11 PM. */
+/** Half-hour slots used where opening hours are unknown: 6 AM to 6 PM. */
 const DAY_FROM = 12;
-const DAY_TO = 46;
+const DAY_TO = 36;
 
 /** Full-resolution viewer: the 3840 px rendition (or the original when smaller). */
 function Lightbox({ photo, onClose }: { photo: Photo; onClose: () => void }) {
@@ -95,6 +96,7 @@ export function PlaceDetail({
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState<Photo | null>(null);
   const [more, setMore] = useState(false);
+  const usual = useBusyness(id);
   const track = useRef<HTMLDivElement>(null);
 
   // Escape closes the viewer, then the page.
@@ -116,10 +118,21 @@ export function PlaceDetail({
   const slots =
     forecast.state.status === 'success' && forecast.state.data ? forecast.state.data.slots : [];
   const current = slots.find((s) => s.slot === now);
+  const from = place?.open?.from ?? DAY_FROM;
+  const to = place?.open?.to ?? DAY_TO;
+  // BestTime hours start at 6 AM, so hour h begins at half-hour slot (6 + h) * 2.
+  const { index: hourNow } = venueClock(new Date());
+  const slotNow = ((6 + hourNow) % 24) * 2;
+  const shut = place?.open ? slotNow < from || slotNow >= to : false;
+  const usualNow = usual?.hours[hourNow] ?? 0;
+  const usualQuietest = usual?.hours
+    .map((value, h) => ({ value, h, slot: (6 + h) * 2 }))
+    .filter((x) => x.h >= hourNow && x.value > 0 && x.slot >= from && x.slot + 2 <= to)
+    .sort((a, b) => a.value - b.value)[0];
   const quietest = slots
     .filter((s) => {
       const i = slotIndex(s.slot);
-      return s.slot >= now && s.occ > 0.02 && i >= DAY_FROM && i < DAY_TO;
+      return s.slot >= now && s.occ > 0.02 && i >= from && i < to;
     })
     .sort((a, b) => a.occ - b.occ)[0];
 
@@ -264,9 +277,35 @@ export function PlaceDetail({
                 {place.description ? <p className={styles.hint}>{place.description}</p> : null}
               </motion.div>
 
-              <Busyness placeId={place.id} />
+              {usual ? (
+                <>
+                  <motion.div className={styles.statGrid} {...reveal}>
+                    <div className={styles.stat}>
+                      <span className={styles.eyebrow}>{t('place.usualNow')}</span>
+                      <strong>
+                        {shut
+                          ? t('place.closedNow')
+                          : t(usualNow < 50 ? 'street.seats_likely' : 'street.standing_room')}
+                      </strong>
+                      {shut ? null : <span className={styles.hint}>{usualNow}%</span>}
+                    </div>
+                    <div className={styles.stat}>
+                      <span className={styles.eyebrow}>{t('place.bestTime')}</span>
+                      <strong>
+                        {usualQuietest ? clockLabel(usualQuietest.slot * 30) : '–'}
+                      </strong>
+                      {usualQuietest ? (
+                        <span className={styles.hint}>{usualQuietest.value}%</span>
+                      ) : null}
+                    </div>
+                  </motion.div>
+                  <Busyness day={usual} />
+                </>
+              ) : null}
 
-              {place.forecast ? (
+              {usual ? null : place.forecast ? (
+                <>
+                <p className={styles.hint}>{t('place.estimated')}</p>
                 <motion.div className={styles.statGrid} {...reveal}>
                   <div className={styles.stat}>
                     <span className={styles.eyebrow}>{t('place.now')}</span>
@@ -293,6 +332,7 @@ export function PlaceDetail({
                     {quietest ? <span className={styles.hint}>{pct(quietest.occ)}</span> : null}
                   </div>
                 </motion.div>
+                </>
               ) : (
                 <p className={styles.hint}>{t('place.noForecast')}</p>
               )}
@@ -379,8 +419,9 @@ export function PlaceDetail({
                 </motion.div>
               ) : null}
 
-              {place.forecast ? (
+              {place.forecast && !usual ? (
                 <motion.div {...reveal}>
+                  <p className={styles.hint}>{t('place.estimated')}</p>
                   <DayTimeline id={place.id} name={place.name} date={today} />
                 </motion.div>
               ) : null}

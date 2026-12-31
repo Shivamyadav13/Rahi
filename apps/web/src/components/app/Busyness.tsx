@@ -7,19 +7,18 @@ import styles from './app.module.css';
 
 const BASE = (process.env.NEXT_PUBLIC_API_URL || '/api').replace(/\/+$/, '');
 
-/** Today's busyness from BestTime. Nothing is drawn where there is no data. */
-export function Busyness({ placeId }: { placeId: string }) {
-  const { t } = useI18n();
-  const [day, setDay] = useState<Day | null>(null);
-  const { day: today, index } = venueClock(new Date());
+/** Today's forecast from BestTime, or null where there is none. */
+export function useBusyness(placeId: string): Day | null {
+  const [found, setFound] = useState<{ id: string; day: Day } | null>(null);
+  const { day: today } = venueClock(new Date());
 
   useEffect(() => {
     let live = true;
-    setDay(null);
     fetch(`${BASE}/busyness/?place=${encodeURIComponent(placeId)}`)
       .then((r) => r.json() as Promise<{ week: Day[] | null }>)
       .then((body) => {
-        if (live) setDay(body.week?.find((d) => d.day === today) ?? null);
+        const day = body.week?.find((d) => d.day === today);
+        if (live) setFound(day ? { id: placeId, day } : null);
       })
       .catch(() => undefined);
     return () => {
@@ -27,7 +26,13 @@ export function Busyness({ placeId }: { placeId: string }) {
     };
   }, [placeId, today]);
 
-  if (!day) return null;
+  return found && found.id === placeId ? found.day : null;
+}
+
+export function Busyness({ day }: { day: Day }) {
+  const { t } = useI18n();
+  const { index } = venueClock(new Date());
+
   return (
     <section className={styles.busy}>
       <h3>{t('busy.title')}</h3>
