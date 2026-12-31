@@ -27,7 +27,7 @@ const week = unstable_cache(
     if (!res.ok) throw new Error(`BestTime ${res.status}`);
     return readForecast(await res.json(), place);
   },
-  ['besttime-week'],
+  ['besttime-week-v2'],
   { revalidate: 14 * 86_400 },
 );
 

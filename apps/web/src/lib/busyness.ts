@@ -7,13 +7,16 @@ export interface Busyness {
 }
 
 interface Forecast {
-  venue_info?: { venue_lat?: number; venue_lng?: number };
+  venue_info?: { venue_lat?: number; venue_lon?: number; venue_lng?: number };
   analysis?: { day_info: { day_int: number }; day_raw: number[] }[];
 }
 
 /** The week from a forecast, or null if BestTime matched a different place or sent no data. */
 export function readForecast(body: Forecast, at: { lat: number; lng: number }): Busyness[] | null {
-  const { venue_lat: lat, venue_lng: lng } = body.venue_info ?? {};
+  const info = body.venue_info ?? {};
+  const lat = info.venue_lat;
+  // BestTime sends venue_lon; parts of its documentation say venue_lng.
+  const lng = info.venue_lon ?? info.venue_lng;
   if (lat === undefined || lng === undefined || !body.analysis?.length) return null;
   // About 2 km: a venue further away is another place with a similar name.
   if (Math.abs(lat - at.lat) > 0.02 || Math.abs(lng - at.lng) > 0.02) return null;
