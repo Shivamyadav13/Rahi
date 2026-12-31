@@ -8,6 +8,7 @@ import type { CitiesResponse, PlacesResponse } from '@/lib/api';
 import { useI18n, type MessageKey } from '@/lib/i18n';
 import { availableModes, modeAvailable, TRAVEL_CHOICES } from '@/lib/modes';
 import { TIME_OPTIONS, type WhenMode } from '@/lib/when';
+import { SearchSelect } from './SearchSelect';
 import styles from './app.module.css';
 import { ModeIcon } from './icons';
 import { reveal, revealAt, spring } from './motion';
@@ -119,16 +120,20 @@ export function SearchForm({
           <span className={styles.routeStart} aria-hidden="true" />
           <div className={styles.routeField}>
             <label htmlFor="from">{t('search.from')}</label>
-            <select
+            <SearchSelect
               id="from"
               value={value.origin.kind === 'stop' ? value.origin.name : '__current'}
-              onChange={(e) => {
-                if (e.target.value === '__current') {
+              options={[
+                { value: '__current', label: t('search.fromCurrent') },
+                ...stops.map((s) => ({ value: s.name, label: s.name })),
+              ]}
+              onChange={(next) => {
+                if (next === '__current') {
                   set({ origin: { kind: 'current', point: null } });
                   void locateMe();
                   return;
                 }
-                const stop = stops.find((s) => s.name === e.target.value);
+                const stop = stops.find((s) => s.name === next);
                 if (stop)
                   set({
                     origin: {
@@ -138,16 +143,7 @@ export function SearchForm({
                     },
                   });
               }}
-            >
-              <option value="__current">{t('search.fromCurrent')}</option>
-              <optgroup label={t('search.fromPick')}>
-                {stops.map((s) => (
-                  <option key={s.name} value={s.name}>
-                    {s.name}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
+            />
           </div>
           {value.origin.kind === 'current' && value.origin.point === null ? (
             <button
@@ -177,31 +173,22 @@ export function SearchForm({
           </span>
           <div className={styles.routeField}>
             <label htmlFor="to-city">{t('search.toCity')}</label>
-            <select id="to-city" value={toCity} onChange={(e) => onToCity(e.target.value)}>
-              {cities.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
+            <SearchSelect
+              id="to-city"
+              value={toCity}
+              options={cities.map((c) => ({ value: c.id, label: c.name }))}
+              onChange={onToCity}
+            />
             <label htmlFor="to">{t('search.to')}</label>
-            <select
+            <SearchSelect
               id="to"
               value={value.destinationId}
-              onChange={(e) => set({ destinationId: e.target.value })}
-              required
-            >
-              <option value="" disabled>
-                {t('search.toPlaceholder')}
-              </option>
-              {places.places
+              placeholder={t('search.toPlaceholder')}
+              options={places.places
                 .filter((p) => p.kind !== 'station')
-                .map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-            </select>
+                .map((p) => ({ value: p.id, label: p.name }))}
+              onChange={(next) => set({ destinationId: next })}
+            />
           </div>
         </div>
         {geoMessage ? (

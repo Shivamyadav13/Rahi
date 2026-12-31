@@ -11,6 +11,18 @@ import { spring } from './motion';
 
 type City = CitiesResponse['cities'][number];
 
+const STATE_KEYS = {
+  Gujarat: 'city.gujarat',
+  Maharashtra: 'city.maharashtra',
+  'Uttar Pradesh': 'city.uttarPradesh',
+  Delhi: 'city.delhi',
+  Haryana: 'city.haryana',
+  'Madhya Pradesh': 'city.madhyaPradesh',
+  Rajasthan: 'city.rajasthan',
+} as const;
+
+const stateKey = (state: string) => STATE_KEYS[state as keyof typeof STATE_KEYS];
+
 /** Bottom sheet with the offered cities by state, a search, and "use my location" for the nearest. */
 export function CityPicker({
   cities,
@@ -67,6 +79,8 @@ export function CityPicker({
     'Madhya Pradesh',
     'Rajasthan',
   ].sort((a, b) => Number(b === here) - Number(a === here));
+  // Cities in any other state are listed too, under that state's name.
+  for (const c of matches) if (!states.includes(c.state)) states.push(c.state);
 
   return (
     <>
@@ -128,21 +142,7 @@ export function CityPicker({
           const list = matches.filter((c) => c.state === state);
           return list.length === 0 ? null : (
             <section key={state}>
-              <h3 className={styles.nearHead}>
-                {t(
-                  (
-                    {
-                      Gujarat: 'city.gujarat',
-                      Maharashtra: 'city.maharashtra',
-                      'Uttar Pradesh': 'city.uttarPradesh',
-                      Delhi: 'city.delhi',
-                      Haryana: 'city.haryana',
-                      'Madhya Pradesh': 'city.madhyaPradesh',
-                      Rajasthan: 'city.rajasthan',
-                    } as const
-                  )[state as 'Delhi'],
-                )}
-              </h3>
+              <h3 className={styles.nearHead}>{stateKey(state) ? t(stateKey(state)!) : state}</h3>
               <div className={styles.cityGrid}>
                 {list.map((c) => (
                   <button
