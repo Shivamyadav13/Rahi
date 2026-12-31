@@ -238,6 +238,15 @@ export function JourneyResult({
         ) : null}
       </motion.section>
 
+      <a
+        className="btn"
+        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destination.name)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {t('place.googleBusy')}
+      </a>
+
       {suggestion ? (
         <motion.section
           aria-labelledby="suggestion-title"

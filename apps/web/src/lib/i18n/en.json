@@ -229,6 +229,7 @@
   "result.ofPeak": "{pct}% of its busiest hour",
   "busy.titleArrival": "Usual busyness on your arrival day",
   "result.mixedSources": "Crowd at the place comes from BestTime. Travel crowd levels are estimated by Rahi.",
+  "place.googleBusy": "Check on Google Maps",
   "place.now": "Right now",
   "place.closedNow": "Closed now",
   "place.bestTime": "Quietest today",

@@ -250,6 +250,7 @@
   "result.ofPeak": "सर्वात गर्दीच्या तासाच्या {pct}%",
   "busy.titleArrival": "तुम्ही पोहोचाल त्या दिवसाची नेहमीची गर्दी",
   "result.mixedSources": "ठिकाणची गर्दी BestTime कडून आहे. प्रवासातील गर्दी हा Rahi चा अंदाज आहे.",
+  "place.googleBusy": "Google Maps वर पाहा",
   "place.now": "आत्ता",
   "place.closedNow": "आत्ता बंद",
   "place.bestTime": "आज सर्वात शांत",

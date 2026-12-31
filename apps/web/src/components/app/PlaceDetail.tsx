@@ -337,6 +337,16 @@ export function PlaceDetail({
                 <p className={styles.hint}>{t('place.noForecast')}</p>
               )}
 
+              <a
+                className={styles.linkBtn}
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([place.name, place.cityName].filter(Boolean).join(', '))}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t('place.googleBusy')}
+                <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+              </a>
+
               {place.open ? (
                 <p className={styles.hours}>
                   <Clock size={16} strokeWidth={1.9} aria-hidden="true" />
