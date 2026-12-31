@@ -2,7 +2,7 @@
 
 import { Banknote, CircleParking, Droplets, Toilet, Utensils } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
-import { fareRange } from '@/lib/fare';
+import { appRides, fareRange, metroFare } from '@/lib/fare';
 import styles from './app.module.css';
 
 const NEARBY = [
@@ -14,16 +14,53 @@ const NEARBY = [
 ] as const;
 
 /** A rough fare for the suggested way, and map searches for what is near the destination. */
-export function TripExtras({ place, mode, km }: { place: string; mode: string; km: number }) {
+export function TripExtras({
+  place,
+  cityId,
+  mode,
+  km,
+}: {
+  place: string;
+  cityId: string;
+  mode: string;
+  km: number;
+}) {
   const { t } = useI18n();
-  const fare = fareRange(mode, km);
+  // Long trips between cities are not metro rides.
+  const metro = km <= 60 ? metroFare(cityId, km) : null;
+  const fare = mode === 'metro' ? metro : fareRange(mode, km);
   return (
     <div className={styles.extras}>
-      {fare ? (
+      {mode === 'cab' ? (
+        <>
+          {appRides(km).map((r) => (
+            <div key={r.name} className={styles.fare}>
+              <span>{r.name}</span>
+              <strong>{`₹${r.low}–${r.high}`}</strong>
+            </div>
+          ))}
+          <small>{t('extras.costNote')}</small>
+        </>
+      ) : fare ? (
         <div className={styles.fare}>
           <span>{t('extras.cost')}</span>
-          <strong>{fare[1] === 0 ? '₹0' : `₹${fare[0]}–${fare[1]}`}</strong>
+          <strong>
+            {fare[1] === 0 ? '₹0' : fare[0] === fare[1] ? `₹${fare[0]}` : `₹${fare[0]}–${fare[1]}`}
+          </strong>
           <small>{t('extras.costNote')}</small>
+        </div>
+      ) : null}
+      {metro && mode !== 'metro' ? (
+        <div className={styles.fare}>
+          <span>Metro</span>
+          <strong>{`₹${metro[0]}–${metro[1]}`}</strong>
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(place)}`}
+          >
+            Metro route in Google Maps
+          </a>
         </div>
       ) : null}
       <h3>{t('extras.nearby')}</h3>

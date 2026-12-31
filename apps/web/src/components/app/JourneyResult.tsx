@@ -212,21 +212,21 @@ export function JourneyResult({
           </>
         ) : arrival ? (
           <>
-          <p>{t('place.estimated')}</p>
-          <div className={styles.destStats}>
-            <CrowdChip
-              level={arrival.level}
-              label={t(`level.${arrival.level}`)}
-              detail={pct(arrival.occ)}
-            />
-            <span className={styles.confidence}>{t(`confidence.${arrival.confidence}`)}</span>
-            <span className="mono">
-              {/* The real arrival time; arrival.slot is the half-hour slot it falls in. */}
-              {suggestion
-                ? arrivalLabel(suggestion.depart, suggestion.totalMins)
-                : timeLabel(arrival.slot)}
-            </span>
-          </div>
+            <p>{t('place.estimated')}</p>
+            <div className={styles.destStats}>
+              <CrowdChip
+                level={arrival.level}
+                label={t(`level.${arrival.level}`)}
+                detail={pct(arrival.occ)}
+              />
+              <span className={styles.confidence}>{t(`confidence.${arrival.confidence}`)}</span>
+              <span className="mono">
+                {/* The real arrival time; arrival.slot is the half-hour slot it falls in. */}
+                {suggestion
+                  ? arrivalLabel(suggestion.depart, suggestion.totalMins)
+                  : timeLabel(arrival.slot)}
+              </span>
+            </div>
           </>
         ) : null}
         {destination.badge && !there ? (
@@ -318,7 +318,12 @@ export function JourneyResult({
             <p className={styles.hint}>{t('handoff.note')}</p>
           ) : null}
           <p className={styles.hint}>{t('result.why')}</p>
-          <TripExtras place={destination.name} mode={suggestion.mode} km={result.distanceKm} />
+          <TripExtras
+            place={destination.name}
+            cityId={result.query.cityId}
+            mode={suggestion.mode}
+            km={result.distanceKm}
+          />
           <div className={styles.actions}>
             <button
               type="button"
@@ -408,7 +413,13 @@ export function JourneyResult({
           </h2>
           <ul className={styles.modes}>
             {modes.map((option, i) => (
-              <ModeCard key={option.id} option={option} i={i} trip={trip} measured={usual !== null} />
+              <ModeCard
+                key={option.id}
+                option={option}
+                i={i}
+                trip={trip}
+                measured={usual !== null}
+              />
             ))}
           </ul>
         </section>
