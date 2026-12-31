@@ -22,6 +22,7 @@ import { clockLabel, LEVEL_COLOR, pct, timeLabel } from '@/lib/format';
 import { useI18n } from '@/lib/i18n';
 import { directionsUrl, instagramTagUrl, sharePlace, useSaved } from '@/lib/places';
 import { useAsync } from '@/lib/useAsync';
+import { Busyness } from './Busyness';
 import styles from './app.module.css';
 import { DayTimeline } from './DayTimeline';
 import { KindIcon } from './icons';
@@ -262,6 +263,8 @@ export function PlaceDetail({
                 ) : null}
                 {place.description ? <p className={styles.hint}>{place.description}</p> : null}
               </motion.div>
+
+              <Busyness placeId={place.id} />
 
               {place.forecast ? (
                 <motion.div className={styles.statGrid} {...reveal}>

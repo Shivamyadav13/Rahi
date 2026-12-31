@@ -3418,3 +3418,29 @@
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+
+.busy {
+  display: grid;
+  gap: 8px;
+}
+.busyBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 90px;
+}
+.busyBars span {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--primary);
+  opacity: 0.45;
+}
+.busyBars .busyNow {
+  background: #ffb703;
+  opacity: 1;
+}
+.busyAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
