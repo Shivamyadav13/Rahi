@@ -7,10 +7,10 @@ import styles from './app.module.css';
 
 const BASE = (process.env.NEXT_PUBLIC_API_URL || '/api').replace(/\/+$/, '');
 
-/** Today's forecast from BestTime, or null where there is none. */
-export function useBusyness(placeId: string): Day | null {
+/** The forecast for one weekday (today by default), or null where there is none. */
+export function useBusyness(placeId: string, weekday?: number): Day | null {
   const [found, setFound] = useState<{ id: string; day: Day } | null>(null);
-  const { day: today } = venueClock(new Date());
+  const today = weekday ?? venueClock(new Date()).day;
 
   useEffect(() => {
     let live = true;
@@ -26,17 +26,18 @@ export function useBusyness(placeId: string): Day | null {
     };
   }, [placeId, today]);
 
-  return found && found.id === placeId ? found.day : null;
+  return found && found.id === placeId && found.day.day === today ? found.day : null;
 }
 
-export function Busyness({ day }: { day: Day }) {
+export function Busyness({ day, at, title }: { day: Day; at?: number; title?: string }) {
   const { t } = useI18n();
-  const { index } = venueClock(new Date());
+  const index = at ?? venueClock(new Date()).index;
+  const heading = title ?? t('busy.title');
 
   return (
     <section className={styles.busy}>
-      <h3>{t('busy.title')}</h3>
-      <div className={styles.busyBars} role="img" aria-label={t('busy.title')}>
+      <h3>{heading}</h3>
+      <div className={styles.busyBars} role="img" aria-label={heading}>
         {day.hours.map((value, i) => (
           <span
             key={i}

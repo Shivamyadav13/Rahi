@@ -1,6 +1,6 @@
 'use client';
 
-import { slotDate } from '@rahi/core';
+import { slotDate, slotIndex } from '@rahi/core';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowLeft, CalendarDays, Check, CloudRain, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
@@ -13,6 +13,7 @@ import { arrivalLabel, dateLabel, duration, pct, timeLabel } from '@/lib/format'
 import { useI18n } from '@/lib/i18n';
 import { crowdLabelKey, levelLabelKey } from '@/lib/modes';
 import { whatsappUrl } from '@/lib/share';
+import { Busyness, useBusyness } from './Busyness';
 import { TripExtras } from './TripExtras';
 import styles from './app.module.css';
 import { DayTimeline } from './DayTimeline';
@@ -23,10 +24,16 @@ import { reveal, revealAt } from './motion';
 type GoingState = 'idle' | 'saving' | 'done' | 'already' | 'error';
 
 /** One-glance answer: is this a good time, and what should I do about it? */
-function Verdict({ result }: { result: JourneyResponse }) {
+function Verdict({ result, usual }: { result: JourneyResponse; usual: number | null }) {
   const { t } = useI18n();
   const { destination, suggestion, weather, lessCrowdedPct } = result;
-  const level = destination.atDesired?.level ?? destination.onArrival?.level;
+  // BestTime, where it has data, replaces the estimated level.
+  const level =
+    usual === null
+      ? (destination.atDesired?.level ?? destination.onArrival?.level)
+      : usual < 50
+        ? 'seats_likely'
+        : 'standing_room';
   if (!level) return null;
   const place = destination.name;
   let tone: 'quiet' | 'busy' | 'packed' = 'busy';
@@ -38,7 +45,7 @@ function Verdict({ result }: { result: JourneyResponse }) {
     body = t('verdict.quiet.body', { place });
   } else if (level === 'standing_room') {
     title = t('verdict.busy.title');
-    body = t('verdict.busy.body', { place });
+    body = usual === null ? t('verdict.busy.body', { place }) : t('result.ofPeak', { pct: usual });
   } else {
     tone = 'packed';
     title = t('verdict.packed.title');
@@ -76,7 +83,18 @@ function Verdict({ result }: { result: JourneyResponse }) {
   );
 }
 
-function ModeCard({ option, i, trip }: { option: OptionView; i: number; trip: Trip | null }) {
+function ModeCard({
+  option,
+  i,
+  trip,
+  measured,
+}: {
+  option: OptionView;
+  i: number;
+  trip: Trip | null;
+  /** BestTime covers the destination, so the estimate for it is left out. */
+  measured: boolean;
+}) {
   const { t } = useI18n();
   const onFoot = option.mode === 'walk' || option.mode === 'cycle';
   return (
@@ -102,8 +120,12 @@ function ModeCard({ option, i, trip }: { option: OptionView; i: number; trip: Tr
           level={option.originLevel}
           label={t(levelLabelKey(option.mode, option.originLevel))}
         />
-        <span className={styles.modeChipLabel}>{t('option.crowdThere')}</span>
-        <CrowdChip level={option.destinationLevel} label={pct(option.destinationCrowd)} />
+        {measured ? null : (
+          <>
+            <span className={styles.modeChipLabel}>{t('option.crowdThere')}</span>
+            <CrowdChip level={option.destinationLevel} label={pct(option.destinationCrowd)} />
+          </>
+        )}
       </div>
       <p className={`${styles.modeLine} mono`}>
         {option.delayMins > 1 ? t('option.delay', { mins: option.delayMins }) : t('option.noDelay')}
@@ -138,6 +160,16 @@ export function JourneyResult({
   const { destination, suggestion, modes } = result;
   const arrival = destination.onArrival;
 
+  // The arrival half hour, as BestTime counts it: a day starts at 6 AM.
+  const slot = suggestion?.arrive ?? arrival?.slot ?? result.query.desired;
+  const clockHour = Math.floor(slotIndex(slot) / 2);
+  const hour = (clockHour + 18) % 24;
+  const weekday =
+    (new Date(`${slotDate(slot)}T00:00:00Z`).getUTCDay() + (clockHour < 6 ? 5 : 6)) % 7;
+  const day = useBusyness(destination.id, weekday);
+  const usual = day?.hours[hour] || null;
+  const there = usual === null ? null : t('result.ofPeak', { pct: usual });
+
   async function imGoing() {
     if (!suggestion) return;
     setGoing('saving');
@@ -160,7 +192,7 @@ export function JourneyResult({
         <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" /> {t('result.back')}
       </button>
 
-      <Verdict result={result} />
+      <Verdict result={result} usual={usual} />
 
       <motion.section
         className={styles.destCard}
@@ -173,7 +205,14 @@ export function JourneyResult({
         <h1 id="dest-title" className={styles.destTitle}>
           {t('result.destination', { place: destination.name })}
         </h1>
-        {arrival ? (
+        {there ? (
+          <>
+            <p className={styles.destStats}>{there}</p>
+            <p>{t('busy.source')}</p>
+          </>
+        ) : arrival ? (
+          <>
+          <p>{t('place.estimated')}</p>
           <div className={styles.destStats}>
             <CrowdChip
               level={arrival.level}
@@ -188,8 +227,9 @@ export function JourneyResult({
                 : timeLabel(arrival.slot)}
             </span>
           </div>
+          </>
         ) : null}
-        {destination.badge ? (
+        {destination.badge && !there ? (
           <p
             className={`${styles.badge} ${destination.badge === 'quieter' ? styles.badgeQuiet : styles.badgeBusy}`}
           >
@@ -234,10 +274,12 @@ export function JourneyResult({
               },
               {
                 label: t('option.crowdThere'),
-                value: t('ticket.full', {
-                  place: destination.name,
-                  pct: pct(suggestion.destinationCrowd),
-                }),
+                value:
+                  there ??
+                  t('ticket.full', {
+                    place: destination.name,
+                    pct: pct(suggestion.destinationCrowd),
+                  }),
               },
               {
                 label: t('label.reach'),
@@ -248,7 +290,7 @@ export function JourneyResult({
             stub={timeLabel(suggestion.depart)}
             footer={
               <>
-                {result.lessCrowdedPct && result.lessCrowdedPct >= 5 ? (
+                {!there && result.lessCrowdedPct && result.lessCrowdedPct >= 5 ? (
                   <p className={styles.lessCrowded}>
                     {t('ticket.lessCrowded', { pct: result.lessCrowdedPct })}
                   </p>
@@ -301,7 +343,7 @@ export function JourneyResult({
                   ? t('ticket.board', { from: suggestion.boardStop, to: suggestion.alightStop })
                   : null,
                 `${t('label.reach')}: ${arrivalLabel(suggestion.depart, suggestion.totalMins)}`,
-                `${t('option.crowdThere')}: ${pct(suggestion.destinationCrowd)}`,
+                `${t('option.crowdThere')}: ${there ?? `${pct(suggestion.destinationCrowd)} (${t('place.estimated')})`}`,
               ])}
             >
               <MessageCircle size={18} strokeWidth={2} aria-hidden="true" />
@@ -357,18 +399,22 @@ export function JourneyResult({
           </h2>
           <ul className={styles.modes}>
             {modes.map((option, i) => (
-              <ModeCard key={option.id} option={option} i={i} trip={trip} />
+              <ModeCard key={option.id} option={option} i={i} trip={trip} measured={usual !== null} />
             ))}
           </ul>
         </section>
       ) : null}
 
-      <DayTimeline
-        id={destination.id}
-        name={destination.name}
-        date={slotDate(suggestion?.arrive ?? result.query.desired)}
-        highlight={suggestion?.arrive}
-      />
+      {day && usual !== null ? (
+        <Busyness day={day} at={hour} title={t('busy.titleArrival')} />
+      ) : (
+        <DayTimeline
+          id={destination.id}
+          name={destination.name}
+          date={slotDate(suggestion?.arrive ?? result.query.desired)}
+          highlight={suggestion?.arrive}
+        />
+      )}
 
       <ul className={styles.notes}>
         <li>
@@ -378,7 +424,7 @@ export function JourneyResult({
               ? t('result.measuredRoads')
               : t('result.typicalTraffic')}
         </li>
-        <li>{t('result.seeded')}</li>
+        <li>{t(there ? 'result.mixedSources' : 'result.seeded')}</li>
       </ul>
     </div>
   );
