@@ -3466,3 +3466,36 @@
 .combo li[aria-selected='true'] {
   font-weight: 700;
 }
+
+/* Compact tab bar and price rows, so more of the page stays visible. */
+.tabs {
+  bottom: calc(6px + env(safe-area-inset-bottom));
+  padding: 3px;
+}
+.tabs button {
+  min-height: 42px;
+  gap: 1px;
+  font-size: 0.62rem;
+}
+.tabs button > svg {
+  width: 18px;
+  height: 18px;
+}
+.extras {
+  gap: 8px;
+  margin: 10px 0;
+}
+.fare {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 8px 14px;
+  border-radius: 12px;
+}
+.fare strong {
+  font-size: 1.05rem;
+}
+.fare small,
+.fare a {
+  grid-column: 1 / -1;
+}

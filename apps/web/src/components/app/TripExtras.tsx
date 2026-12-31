@@ -26,14 +26,20 @@ export function TripExtras({
   km: number;
 }) {
   const { t } = useI18n();
+  // The server gives the straight-line distance; roads are usually about 30% longer.
+  const road = km * 1.3;
   // Long trips between cities are not metro rides.
-  const metro = km <= 60 ? metroFare(cityId, km) : null;
-  const fare = mode === 'metro' ? metro : fareRange(mode, km);
+  const metro = road <= 60 ? metroFare(cityId, road) : null;
+  const fare = mode === 'metro' ? metro : fareRange(mode, road);
   return (
     <div className={styles.extras}>
+      <div className={styles.fare}>
+        <span>Distance to {place} (approx. by road)</span>
+        <strong>{road < 1 ? `${Math.round(road * 1000)} m` : `${road.toFixed(1)} km`}</strong>
+      </div>
       {mode === 'road' ? (
         <>
-          {appRides(km).map((r) => (
+          {appRides(road).map((r) => (
             <div key={r.name} className={styles.fare}>
               <span>{r.name}</span>
               <strong>{`₹${r.low}–${r.high}`}</strong>
