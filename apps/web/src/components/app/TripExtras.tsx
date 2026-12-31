@@ -31,7 +31,7 @@ export function TripExtras({
   const fare = mode === 'metro' ? metro : fareRange(mode, km);
   return (
     <div className={styles.extras}>
-      {mode === 'cab' ? (
+      {mode === 'road' ? (
         <>
           {appRides(km).map((r) => (
             <div key={r.name} className={styles.fare}>

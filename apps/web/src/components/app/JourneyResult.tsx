@@ -251,7 +251,7 @@ export function JourneyResult({
       <TripExtras
         place={destination.name}
         cityId={result.query.cityId}
-        mode={suggestion?.mode ?? 'cab'}
+        mode={suggestion?.mode ?? 'road'}
         km={result.distanceKm}
       />
 
