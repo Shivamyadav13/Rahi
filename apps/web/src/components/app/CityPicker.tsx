@@ -63,24 +63,19 @@ export function CityPicker({
           ? t('city.noneNear')
           : null;
 
-  // Live cities (Vadodara, Ahmedabad, Mumbai) first; the order is otherwise the API's.
+  // Gujarat and Maharashtra go last; see the state order below.
   const q = query.trim().toLowerCase();
-  const matches = cities
-    .filter((c) => c.name.toLowerCase().includes(q))
-    .sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live'));
+  const matches = cities.filter((c) => c.name.toLowerCase().includes(q));
   // The state of the city on screen comes first.
   const here = cities.find((c) => c.id === value)?.state;
-  const states = [
-    'Gujarat',
-    'Maharashtra',
-    'Uttar Pradesh',
-    'Delhi',
-    'Haryana',
-    'Madhya Pradesh',
-    'Rajasthan',
-  ].sort((a, b) => Number(b === here) - Number(a === here));
+  const states = ['Uttar Pradesh', 'Delhi', 'Haryana', 'Madhya Pradesh', 'Rajasthan'].sort(
+    (a, b) => Number(b === here) - Number(a === here),
+  );
   // Cities in any other state are listed too, under that state's name.
-  for (const c of matches) if (!states.includes(c.state)) states.push(c.state);
+  for (const c of matches)
+    if (!states.includes(c.state) && c.state !== 'Gujarat' && c.state !== 'Maharashtra')
+      states.push(c.state);
+  states.push('Gujarat', 'Maharashtra');
 
   return (
     <>

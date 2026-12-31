@@ -247,6 +247,14 @@ export function JourneyResult({
         {t('place.googleBusy')}
       </a>
 
+      {/* Shown for every trip, near the top, so the price is not missed. */}
+      <TripExtras
+        place={destination.name}
+        cityId={result.query.cityId}
+        mode={suggestion?.mode ?? 'cab'}
+        km={result.distanceKm}
+      />
+
       {suggestion ? (
         <motion.section
           aria-labelledby="suggestion-title"
@@ -318,12 +326,6 @@ export function JourneyResult({
             <p className={styles.hint}>{t('handoff.note')}</p>
           ) : null}
           <p className={styles.hint}>{t('result.why')}</p>
-          <TripExtras
-            place={destination.name}
-            cityId={result.query.cityId}
-            mode={suggestion.mode}
-            km={result.distanceKm}
-          />
           <div className={styles.actions}>
             <button
               type="button"

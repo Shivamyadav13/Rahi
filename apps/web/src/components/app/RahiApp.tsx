@@ -200,7 +200,13 @@ function AppShell() {
   const now = useAsync(() => api.map(search.cityId, 1), [search.cityId]);
 
   const offered = useMemo(
-    () => (cities.state.status === 'success' ? cities.state.data.cities.filter(isOffered) : []),
+    // Gujarat and Maharashtra are listed last for now.
+    () =>
+      cities.state.status === 'success'
+        ? cities.state.data.cities
+            .filter(isOffered)
+            .sort((a, b) => Number(LAST_STATES.has(a.state)) - Number(LAST_STATES.has(b.state)))
+        : [],
     [cities.state],
   );
   const city = offered.find((c) => c.id === search.cityId);
@@ -611,6 +617,8 @@ function AppShell() {
     </div>
   );
 }
+
+const LAST_STATES = new Set(['Gujarat', 'Maharashtra']);
 
 export function RahiApp() {
   return (
