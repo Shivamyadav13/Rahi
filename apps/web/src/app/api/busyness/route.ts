@@ -4,10 +4,6 @@ import { readForecast } from '@/lib/busyness';
 
 export const dynamic = 'force-dynamic';
 
-/** Each new place costs BestTime credits, so only these are looked up. */
-const DEFAULT_PLACES =
-  'taj-mahal,jhansi-fort,junagarh-fort,banke-bihari,hawa-mahal,amber-fort,india-gate';
-
 const week = unstable_cache(
   async (id: string) => {
     const place = PLACES.find((p) => p.id === id);
@@ -43,10 +39,11 @@ const week = unstable_cache(
 
 export async function GET(request: Request): Promise<Response> {
   const id = new URL(request.url).searchParams.get('place') ?? '';
-  const allowed = (process.env.BESTTIME_PLACES || DEFAULT_PLACES).split(',').map((p) => p.trim());
+  // Each new place costs BestTime credits. BESTTIME_PLACES, if set, limits the lookups.
+  const only = process.env.BESTTIME_PLACES?.split(',').map((p) => p.trim());
   let data: { week: unknown; reason: string | null } = { week: null, reason: null };
   if (!process.env.BESTTIME_API_KEY) data.reason = 'BESTTIME_API_KEY is not set';
-  else if (!allowed.includes(id) || !PLACES.some((p) => p.id === id))
+  else if ((only && !only.includes(id)) || !PLACES.some((p) => p.id === id))
     data.reason = 'place is not in the lookup list';
   else
     data = await week(id).catch((e: unknown) => ({
