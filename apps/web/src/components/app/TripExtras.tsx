@@ -1,6 +1,6 @@
 'use client';
 
-import { Banknote, CircleParking, Droplets, Toilet, Utensils } from 'lucide-react';
+import { Banknote, CircleParking, Droplets, Toilet, TrainFront, Utensils } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { appRides, fareRange, metroFare } from '@/lib/fare';
 import styles from './app.module.css';
@@ -71,6 +71,16 @@ export function TripExtras({
       ) : null}
       <h3>{t('extras.nearby')}</h3>
       <div className={styles.nearby}>
+        {metroFare(cityId, 0) ? (
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`metro station near ${place}`)}`}
+          >
+            <TrainFront size={20} aria-hidden="true" />
+            Metro station
+          </a>
+        ) : null}
         {NEARBY.map(({ key, query, Icon }) => (
           <a
             key={key}
