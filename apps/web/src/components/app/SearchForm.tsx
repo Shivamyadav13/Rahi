@@ -9,6 +9,7 @@ import { useI18n, type MessageKey } from '@/lib/i18n';
 import { availableModes, modeAvailable, TRAVEL_CHOICES } from '@/lib/modes';
 import { TIME_OPTIONS, type WhenMode } from '@/lib/when';
 import { SearchSelect } from './SearchSelect';
+import { TripExtras } from './TripExtras';
 import { useMetroStations } from './useMetroStations';
 import styles from './app.module.css';
 import { ModeIcon } from './icons';
@@ -68,6 +69,10 @@ export function SearchForm({
   const [locating, setLocating] = useState(false);
   const ownStops = useMemo(() => stopsOf(places), [places]);
   const stations = useMetroStations(value.cityId);
+  // A station has no crowd forecast, so picking one as the destination shows how to get there.
+  const toStations = useMetroStations(toCity);
+  const [stationName, setStationName] = useState('');
+  const station = toStations.find((s) => s.name === stationName);
   const stops = useMemo(() => [...ownStops, ...stations], [ownStops, stations]);
   const city = cities.find((c) => c.id === value.cityId);
   const set = (patch: Partial<SearchState>) => onChange({ ...value, ...patch });
@@ -185,12 +190,17 @@ export function SearchForm({
             <label htmlFor="to">{t('search.to')}</label>
             <SearchSelect
               id="to"
-              value={value.destinationId}
+              value={station && !value.destinationId ? station.name : value.destinationId}
               placeholder={t('search.toPlaceholder')}
               options={places.places
                 .filter((p) => p.kind !== 'station')
-                .map((p) => ({ value: p.id, label: p.name }))}
-              onChange={(next) => set({ destinationId: next })}
+                .map((p) => ({ value: p.id, label: p.name }))
+                .concat(toStations.map((s) => ({ value: s.name, label: s.name })))}
+              onChange={(next) => {
+                const isStation = toStations.some((s) => s.name === next);
+                setStationName(isStation ? next : '');
+                set({ destinationId: isStation ? '' : next });
+              }}
             />
           </div>
         </div>
@@ -318,6 +328,14 @@ export function SearchForm({
         {busy ? t('state.loading') : t('search.submit')}
         <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
       </motion.button>
+      {station && !value.destinationId ? (
+        <TripExtras
+          place={station.name.replace(' (Metro)', ' metro station')}
+          cityId={toCity}
+          mode="road"
+          km={value.origin.point ? haversineKm(value.origin.point, station) : 0}
+        />
+      ) : null}
     </form>
   );
 }

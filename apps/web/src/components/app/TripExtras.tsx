@@ -33,42 +33,57 @@ export function TripExtras({
   const fare = mode === 'metro' ? metro : fareRange(mode, road);
   return (
     <div className={styles.extras}>
-      <div className={styles.fare}>
-        <span>Distance to {place} (approx. by road)</span>
-        <strong>{road < 1 ? `${Math.round(road * 1000)} m` : `${road.toFixed(1)} km`}</strong>
-      </div>
-      {mode === 'road' ? (
+      {km > 0 ? (
         <>
-          {appRides(road).map((r) => (
-            <div key={r.name} className={styles.fare}>
-              <span>{r.name}</span>
-              <strong>{`₹${r.low}–${r.high}`}</strong>
+          <div className={styles.fare}>
+            <span>Distance to {place} (approx. by road)</span>
+            <strong>{road < 1 ? `${Math.round(road * 1000)} m` : `${road.toFixed(1)} km`}</strong>
+          </div>
+          {mode === 'road' ? (
+            <>
+              {appRides(road).map((r) => (
+                <div key={r.name} className={styles.fare}>
+                  <span>{r.name}</span>
+                  <strong>{`₹${r.low}–${r.high}`}</strong>
+                </div>
+              ))}
+              <small>{t('extras.costNote')}</small>
+            </>
+          ) : fare ? (
+            <div className={styles.fare}>
+              <span>{t('extras.cost')}</span>
+              <strong>
+                {fare[1] === 0
+                  ? '₹0'
+                  : fare[0] === fare[1]
+                    ? `₹${fare[0]}`
+                    : `₹${fare[0]}–${fare[1]}`}
+              </strong>
+              <small>{t('extras.costNote')}</small>
             </div>
-          ))}
-          <small>{t('extras.costNote')}</small>
+          ) : null}
+          {metro && mode !== 'metro' ? (
+            <div className={styles.fare}>
+              <span>Metro</span>
+              <strong>{`₹${metro[0]}–${metro[1]}`}</strong>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={`https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(place)}`}
+              >
+                Metro route in Google Maps
+              </a>
+            </div>
+          ) : null}
         </>
-      ) : fare ? (
-        <div className={styles.fare}>
-          <span>{t('extras.cost')}</span>
-          <strong>
-            {fare[1] === 0 ? '₹0' : fare[0] === fare[1] ? `₹${fare[0]}` : `₹${fare[0]}–${fare[1]}`}
-          </strong>
-          <small>{t('extras.costNote')}</small>
-        </div>
       ) : null}
-      {metro && mode !== 'metro' ? (
-        <div className={styles.fare}>
-          <span>Metro</span>
-          <strong>{`₹${metro[0]}–${metro[1]}`}</strong>
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href={`https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(place)}`}
-          >
-            Metro route in Google Maps
-          </a>
-        </div>
-      ) : null}
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place)}`}
+      >
+        Directions in Google Maps
+      </a>
       <h3>{t('extras.nearby')}</h3>
       <div className={styles.nearby}>
         {metroFare(cityId, 0) ? (
