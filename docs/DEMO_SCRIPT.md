@@ -7,7 +7,7 @@
 - **Format:** 1920×1080, 16:9 for YouTube, 30 fps, 2:55, under the 3-minute limit.
 - **Voice:** a neural Indian-English female voice (Microsoft "Neerja", expressive), with light voice processing and a quiet ambient bed that ducks under the voice. Captions are burned in, timed to the voice.
 - **Male-voice cut:** the same video with Microsoft "Prabhat" is `media/rahi-demo-full-male.mp4` (2:56).
-- **Footage:** the phone scenes are the Android app (v1.0.2) on a real phone (OnePlus CPH2599, Android 16), with the full screen shown in a phone frame. The other scenes are the live site, <https://bheed-seven.vercel.app>.
+- **Footage:** the phone scenes are the Android app (v1.0.2) on a real phone (OnePlus CPH2599, Android 16), with the full screen shown in a phone frame. The other scenes are the live site, <https://rahi-cg.vercel.app>.
 
 It covers the brief in order: the problem, who it helps, how the solution works, the impact, and why most people should care.
 

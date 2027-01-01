@@ -6,7 +6,7 @@
 
 **Crowd-aware journey planning for Indian cities, with advice that doesn't create the crowd it warns about.**
 
-[![Live](https://img.shields.io/badge/live-bheed--seven.vercel.app-c8281e)](https://rahi.vercel.app)
+[![Live](https://img.shields.io/badge/live-rahi--cg.vercel.app-c8281e)](https://rahi-cg.vercel.app)
 [![Android](https://img.shields.io/github/v/release/avishrakshe/Rahi?label=android&color=3e7b5a)](https://github.com/avishrakshe/Rahi/releases/latest)
 [![CI](https://github.com/avishrakshe/Rahi/actions/workflows/ci.yml/badge.svg)](https://github.com/avishrakshe/Rahi/actions/workflows/ci.yml)
 [![Demo video](https://img.shields.io/badge/demo-YouTube-red?logo=youtube)](https://youtu.be/PKUdo_GJIs8)

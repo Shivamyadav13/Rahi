@@ -2,7 +2,7 @@
 
 The Android app is the `/app` planner from `apps/web`, exported as static files and bundled into a
 [Capacitor 8](https://capacitorjs.com) WebView. It calls the production API on Vercel
-(`https://bheed-seven.vercel.app/api`), so the app and the website share the same live crowd data.
+(`https://rahi-cg.vercel.app/api`), so the app and the website share the same live crowd data.
 
 |                   |                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------- |

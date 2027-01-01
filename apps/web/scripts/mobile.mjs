@@ -18,7 +18,7 @@ const WEB = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = resolve(WEB, '../..');
 const ANDROID = join(WEB, 'android');
 const RELEASE = join(REPO, 'release');
-const SITE_URL = (process.env.RAHI_SITE_URL ?? 'https://bheed-seven.vercel.app').replace(
+const SITE_URL = (process.env.RAHI_SITE_URL ?? 'https://rahi-cg.vercel.app').replace(
   /\/+$/,
   '',
 );
