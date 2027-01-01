@@ -9,6 +9,7 @@ import { useI18n, type MessageKey } from '@/lib/i18n';
 import { availableModes, modeAvailable, TRAVEL_CHOICES } from '@/lib/modes';
 import { TIME_OPTIONS, type WhenMode } from '@/lib/when';
 import { SearchSelect } from './SearchSelect';
+import { useMetroStations } from './useMetroStations';
 import styles from './app.module.css';
 import { ModeIcon } from './icons';
 import { reveal, revealAt, spring } from './motion';
@@ -65,7 +66,9 @@ export function SearchForm({
   const { t } = useI18n();
   const [geoMessage, setGeoMessage] = useState<string | null>(null);
   const [locating, setLocating] = useState(false);
-  const stops = useMemo(() => stopsOf(places), [places]);
+  const ownStops = useMemo(() => stopsOf(places), [places]);
+  const stations = useMetroStations(value.cityId);
+  const stops = useMemo(() => [...ownStops, ...stations], [ownStops, stations]);
   const city = cities.find((c) => c.id === value.cityId);
   const set = (patch: Partial<SearchState>) => onChange({ ...value, ...patch });
 
