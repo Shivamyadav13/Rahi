@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useDragControls } from 'framer-motion';
 import { LocateFixed, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { CitiesResponse } from '@/lib/api';
@@ -75,6 +75,9 @@ export function CityPicker({
       states.push(c.state);
   states.push('Gujarat', 'Maharashtra');
 
+  // Only the handle drags the sheet. Dragging from anywhere would stop the list scrolling on touch.
+  const drag = useDragControls();
+
   return (
     <>
       <motion.div
@@ -94,13 +97,17 @@ export function CityPicker({
         exit={{ y: '100%', x: '-50%' }}
         transition={spring}
         drag="y"
+        dragControls={drag}
+        dragListener={false}
         dragConstraints={{ top: 0, bottom: 0 }}
         dragElastic={{ top: 0, bottom: 0.6 }}
         onDragEnd={(_, info) => {
           if (info.offset.y > 120) onClose();
         }}
       >
-        <div className={styles.grabber} />
+        <div className={styles.grabberArea} onPointerDown={(e) => drag.start(e)}>
+          <div className={styles.grabber} />
+        </div>
         <div className={styles.sectionHead}>
           <h2 id="city-title" className={styles.sectionTitle}>
             {t('city.pick')}

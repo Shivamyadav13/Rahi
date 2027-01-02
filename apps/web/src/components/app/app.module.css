@@ -3507,3 +3507,11 @@
 .combo li[data-active='true'] {
   background: rgba(127, 127, 127, 0.18);
 }
+
+/* A finger-sized strip to swipe the sheet closed; the rest of the sheet scrolls. */
+.grabberArea {
+  padding: 8px 0 1px;
+  margin-top: -8px;
+  touch-action: none;
+  cursor: grab;
+}
