@@ -71,7 +71,14 @@ export function NearYou({
     <motion.li key={p.id} {...revealAt(i)}>
       <button type="button" className={styles.listRow} onClick={() => onOpen(p.id)}>
         <span className={styles.rowThumb}>
-          <PlacePhoto src={p.photo?.small} alt="" kind={p.kind} />
+          <PlacePhoto
+            src={p.photo?.small}
+            alt=""
+            kind={p.kind}
+            name={p.name}
+            lat={p.lat}
+            lng={p.lng}
+          />
         </span>
         <span className={styles.rowText}>
           <strong>{p.name}</strong>
@@ -99,7 +106,14 @@ export function NearYou({
           {...reveal}
         >
           <span className={styles.nearBestPhoto}>
-            <PlacePhoto src={best.photo?.small} alt="" kind={best.kind} />
+            <PlacePhoto
+              src={best.photo?.small}
+              alt=""
+              kind={best.kind}
+              name={best.name}
+              lat={best.lat}
+              lng={best.lng}
+            />
           </span>
           <span className={styles.nearBestText}>
             <span>{t('near.suggestTitle')}</span>
@@ -140,7 +154,14 @@ export function NearYou({
                 {...revealAt(i, 'x')}
               >
                 <span className={styles.cardPhoto}>
-                  <PlacePhoto src={p.photo?.small} alt="" kind={p.kind} />
+                  <PlacePhoto
+                    src={p.photo?.small}
+                    alt=""
+                    kind={p.kind}
+                    name={p.name}
+                    lat={p.lat}
+                    lng={p.lng}
+                  />
                   <span className={styles.cardBadge}>
                     <Crowd now={p} onPhoto />
                   </span>

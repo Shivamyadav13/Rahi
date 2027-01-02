@@ -57,7 +57,15 @@ function Hero({
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.span className={styles.heroPhoto} style={{ y }}>
-        <PlacePhoto src={place.photo?.large} alt="" kind={place.kind} eager />
+        <PlacePhoto
+          src={place.photo?.large}
+          alt=""
+          kind={place.kind}
+          name={place.name}
+          lat={place.lat}
+          lng={place.lng}
+          eager
+        />
       </motion.span>
       <span className={styles.heroTop}>
         <span className={styles.heroLabel}>{label}</span>
@@ -283,7 +291,14 @@ export function ExploreScreen({
                 {...revealAt(i, 'x')}
               >
                 <span className={styles.cardPhoto}>
-                  <PlacePhoto src={p.photo?.small} alt="" kind={p.kind} />
+                  <PlacePhoto
+                    src={p.photo?.small}
+                    alt=""
+                    kind={p.kind}
+                    name={p.name}
+                    lat={p.lat}
+                    lng={p.lng}
+                  />
                   <span className={styles.cardBadge}>
                     <Crowd now={now.get(p.id)} onPhoto />
                   </span>
@@ -312,7 +327,14 @@ export function ExploreScreen({
                 {...revealAt(i, 'x')}
               >
                 <span className={`${styles.cardPhoto} ${styles.cardTall}`}>
-                  <PlacePhoto src={p.photo?.small} alt="" kind={p.kind} />
+                  <PlacePhoto
+                    src={p.photo?.small}
+                    alt=""
+                    kind={p.kind}
+                    name={p.name}
+                    lat={p.lat}
+                    lng={p.lng}
+                  />
                   <span className={styles.cardIndex} aria-hidden="true">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -360,7 +382,14 @@ export function ExploreScreen({
                 {...revealAt(i, 'x')}
               >
                 <span className={styles.cardPhoto}>
-                  <PlacePhoto src={p.photo?.small} alt="" kind={p.kind} />
+                  <PlacePhoto
+                    src={p.photo?.small}
+                    alt=""
+                    kind={p.kind}
+                    name={p.name}
+                    lat={p.lat}
+                    lng={p.lng}
+                  />
                   <span className={styles.cardOver}>
                     <span>
                       <KindIcon kind={p.kind} size={14} />
@@ -386,7 +415,14 @@ export function ExploreScreen({
             <motion.li key={p.id} {...revealAt(i % 6)}>
               <button type="button" className={styles.listRow} onClick={() => onOpen(p.id)}>
                 <span className={styles.rowThumb}>
-                  <PlacePhoto src={p.photo?.small} alt="" kind={p.kind} />
+                  <PlacePhoto
+                    src={p.photo?.small}
+                    alt=""
+                    kind={p.kind}
+                    name={p.name}
+                    lat={p.lat}
+                    lng={p.lng}
+                  />
                 </span>
                 <span className={styles.rowText}>
                   <strong>{name(p)}</strong>
@@ -401,6 +437,7 @@ export function ExploreScreen({
             </motion.li>
           ))}
         </ul>
+        <p className={styles.hint}>Some photos are from Wikipedia and Wikimedia Commons.</p>
         {!showAll && filtered.length > listed.length ? (
           <button type="button" className={`btn ${styles.more}`} onClick={() => setShowAll(true)}>
             {t('explore.count', { n: filtered.length - listed.length })} +

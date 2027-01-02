@@ -18,6 +18,8 @@ export interface NearPlace {
   cityId: string;
   name: string;
   kind: PlaceKind;
+  lat: number;
+  lng: number;
   km: number;
   occ: number;
   level: CrowdLevel;
@@ -64,6 +66,8 @@ export function nearby(maps: readonly MapResponse[], point: LatLng): Nearby {
         return {
           id: p.id,
           cityId: map.cityId,
+          lat: p.lat,
+          lng: p.lng,
           name: p.name,
           kind: p.kind,
           km: haversineKm(point, p),

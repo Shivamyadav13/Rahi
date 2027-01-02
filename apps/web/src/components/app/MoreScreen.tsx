@@ -140,7 +140,14 @@ export function MoreScreen({
               <motion.li key={p.id} {...revealAt(i)}>
                 <button type="button" className={styles.groupRow} onClick={() => onOpen(p.id)}>
                   <span className={styles.groupThumb}>
-                    <PlacePhoto src={p.photo} alt="" kind={p.kind} />
+                    <PlacePhoto
+                      src={p.photo}
+                      alt=""
+                      kind={p.kind}
+                      name={p.name}
+                      lat={p.lat}
+                      lng={p.lng}
+                    />
                   </span>
                   <span className={styles.groupText}>
                     <strong>{lang === 'gu' && p.nameGu ? p.nameGu : p.name}</strong>

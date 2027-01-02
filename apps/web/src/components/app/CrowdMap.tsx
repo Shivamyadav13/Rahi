@@ -729,7 +729,14 @@ export function CrowdMap({
                 <X size={16} strokeWidth={2.2} />
               </button>
               <span className={styles.mapCardPhoto}>
-                <PlacePhoto src={chosen.photo?.small} alt="" kind={chosen.kind} />
+                <PlacePhoto
+                  src={chosen.photo?.small}
+                  alt=""
+                  kind={chosen.kind}
+                  name={chosen.name}
+                  lat={chosen.lat}
+                  lng={chosen.lng}
+                />
               </span>
               <div className={styles.mapCardBody}>
                 <span className={styles.eyebrow}>
