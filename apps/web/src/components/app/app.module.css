@@ -3515,3 +3515,29 @@
   touch-action: none;
   cursor: grab;
 }
+
+/* The city banner as a map: streets, and quiet, busy and packed spots. */
+.greeting {
+  background:
+    radial-gradient(
+      circle at 88% 18%,
+      #ff5a5f 0 7px,
+      rgb(255 90 95 / 30%) 8px 18px,
+      transparent 19px
+    ),
+    radial-gradient(
+      circle at 72% 42%,
+      #ffb703 0 6px,
+      rgb(255 183 3 / 30%) 7px 15px,
+      transparent 16px
+    ),
+    radial-gradient(
+      circle at 92% 66%,
+      #35d07f 0 6px,
+      rgb(53 208 127 / 30%) 7px 15px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(28deg, transparent 0 38px, rgb(255 255 255 / 9%) 38px 44px),
+    repeating-linear-gradient(-62deg, transparent 0 54px, rgb(255 255 255 / 9%) 54px 60px),
+    var(--primary);
+}

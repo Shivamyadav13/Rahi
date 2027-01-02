@@ -15,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
+import { CrowdMapArt } from './CrowdMapArt';
 import styles from './site.module.css';
 
 const features = [
@@ -100,18 +101,8 @@ export function Site() {
             </div>
           </div>
 
-          <div className={styles.visual} aria-label="Illustration of a travel discovery card">
-            <div className={`${styles.orbit} ${styles.orbitOne}`} />
-            <div className={`${styles.orbit} ${styles.orbitTwo}`} />
-            <div className={styles.sun} />
-            <div className={`${styles.land} ${styles.landBack}`} />
-            <div className={`${styles.land} ${styles.landFront}`} />
-            <div className={`${styles.pin} ${styles.pinOne}`}>
-              <MapPin size={19} fill="currentColor" />
-            </div>
-            <div className={`${styles.pin} ${styles.pinTwo}`}>
-              <MapPin size={17} fill="currentColor" />
-            </div>
+          <div className={styles.visual} aria-label="Illustration of a crowd map">
+            <CrowdMapArt />
             <div className={styles.floatingLabel}>
               <span className={styles.labelIcon}>
                 <Sparkles size={15} />
