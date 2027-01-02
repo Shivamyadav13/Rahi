@@ -3609,3 +3609,22 @@
     grid-column: 1 / -1;
   }
 }
+
+/* The text column starts after the photo: both must use the same width. */
+.list .listRow {
+  grid-template-columns: 76px minmax(0, 1fr) auto auto;
+  gap: 12px;
+}
+.list > li {
+  min-width: 0;
+}
+@media (max-width: 420px) {
+  .list .listRow {
+    grid-template-columns: 64px minmax(0, 1fr) auto auto;
+    gap: 10px;
+  }
+  .list .rowThumb {
+    width: 64px;
+    height: 64px;
+  }
+}
