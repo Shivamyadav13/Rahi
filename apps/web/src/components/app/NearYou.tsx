@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/States';
 import type { LatLng } from '@rahi/core';
 import { motion } from 'framer-motion';
 import { ArrowRight, ChevronRight, Compass, LocateFixed, Route } from 'lucide-react';
@@ -131,7 +132,7 @@ export function NearYou({
           <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
         </motion.button>
       ) : (
-        <p className={styles.hint}>{t('near.none')}</p>
+        <EmptyState message={t('near.none')} />
       )}
 
       {near.lesser.length > 0 ? (

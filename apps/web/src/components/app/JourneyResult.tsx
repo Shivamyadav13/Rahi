@@ -172,15 +172,14 @@ export function JourneyResult({
 
   async function imGoing() {
     if (!suggestion) return;
-    setGoing('saving');
+    setGoing('done');
+    navigator.vibrate?.(20);
     try {
       const device = deviceId();
       await api.plan({ deviceId: device, id: destination.id, slot: suggestion.arrive });
       await api
         .plan({ deviceId: device, id: suggestion.corridorId, slot: suggestion.depart })
         .catch(() => undefined);
-      setGoing('done');
-      navigator.vibrate?.(20);
     } catch (error) {
       setGoing(error instanceof ApiError && error.status === 409 ? 'already' : 'error');
     }

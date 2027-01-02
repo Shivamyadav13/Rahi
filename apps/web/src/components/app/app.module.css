@@ -3594,3 +3594,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Tablet and desktop: use some of the spare width. */
+@media (min-width: 900px) {
+  .nearby {
+    gap: 14px;
+  }
+  .extras {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .extras > h3,
+  .extras > .nearby {
+    grid-column: 1 / -1;
+  }
+}

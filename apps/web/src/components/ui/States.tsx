@@ -4,14 +4,22 @@ export function Loading({ label, lines = 3 }: { label: string; lines?: number })
   return (
     <div className={styles.loading} role="status" aria-live="polite">
       <span className="visually-hidden">{label}</span>
-      {Array.from({ length: lines }, (_, i) => (
-        <span
-          key={i}
-          className={styles.skeleton}
-          style={{ width: `${92 - i * 18}%` }}
-          aria-hidden="true"
-        />
-      ))}
+      {/* Longer loads are lists, so their placeholders are shaped like list rows. */}
+      {Array.from({ length: lines }, (_, i) =>
+        lines >= 4 ? (
+          <span key={i} className={styles.skeletonRow} aria-hidden="true">
+            <span className={styles.skeleton} />
+            <span className={styles.skeleton} />
+          </span>
+        ) : (
+          <span
+            key={i}
+            className={styles.skeleton}
+            style={{ width: `${92 - i * 18}%` }}
+            aria-hidden="true"
+          />
+        ),
+      )}
     </div>
   );
 }
@@ -39,4 +47,27 @@ export function ErrorState({
 
 export function Empty({ message }: { message: string }) {
   return <p className={styles.empty}>{message}</p>;
+}
+
+/** What to show when there is nothing to list: what happened and, if possible, what to do. */
+export function EmptyState({
+  message,
+  action,
+  onAction,
+}: {
+  message: string;
+  action?: string;
+  onAction?: () => void;
+}) {
+  return (
+    <div className={styles.emptyState} role="status">
+      <span aria-hidden="true">🧭</span>
+      <p>{message}</p>
+      {action && onAction ? (
+        <button type="button" className="btn" onClick={onAction}>
+          {action}
+        </button>
+      ) : null}
+    </div>
+  );
 }

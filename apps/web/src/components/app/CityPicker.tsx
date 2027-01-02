@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyState } from '@/components/ui/States';
 import { motion, useDragControls } from 'framer-motion';
 import { LocateFixed, Search } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -137,7 +138,7 @@ export function CityPicker({
             aria-label={t('city.search')}
           />
         </div>
-        {matches.length === 0 ? <p className={styles.hint}>{t('city.none')}</p> : null}
+        {matches.length === 0 ? <EmptyState message={t('city.none')} /> : null}
         {states.map((state) => {
           const list = matches.filter((c) => c.state === state);
           return list.length === 0 ? null : (

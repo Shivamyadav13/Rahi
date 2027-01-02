@@ -44,9 +44,9 @@ export function ReportPanel({
     if (!target) return;
     navigator.vibrate?.(15);
     setBusy(true);
+    setToast({ kind: 'ok', text: t('report.thanks') });
     try {
       await api.report({ deviceId: deviceId(), id: target, level });
-      setToast({ kind: 'ok', text: t('report.thanks') });
     } catch (error) {
       setToast(
         error instanceof ApiError && error.status === 409

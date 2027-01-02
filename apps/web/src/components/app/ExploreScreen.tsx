@@ -3,7 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, ChevronRight, Compass, LocateFixed, Search } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { Loading } from '@/components/ui/States';
+import { EmptyState, Loading } from '@/components/ui/States';
 import type { MapResponse, PlacesResponse } from '@/lib/api';
 import { LEVEL_COLOR, pct } from '@/lib/format';
 import { useI18n, type Lang } from '@/lib/i18n';
@@ -409,7 +409,7 @@ export function ExploreScreen({
           title={t('explore.all')}
           aside={<span className={styles.count}>{t('explore.count', { n: filtered.length })}</span>}
         />
-        {filtered.length === 0 ? <p className={styles.hint}>{t('explore.none')}</p> : null}
+        {filtered.length === 0 ? <EmptyState message={t('explore.none')} /> : null}
         <ul className={styles.list}>
           {listed.map((p, i) => (
             <motion.li key={p.id} {...revealAt(i % 6)}>
