@@ -14,26 +14,28 @@ interface PlaceSeed {
   busyness?: number;
 }
 
-const KIND_DEFAULTS: Record<PlaceKind, { curves: Curves; exposure: Exposure; open?: SlotWindow }> =
-  {
-    beach: { curves: PROFILES.seaFace, exposure: 'outdoor' },
-    mall: { curves: PROFILES.mall, exposure: 'indoor', open: HOURS.mall },
-    park: { curves: PROFILES.park, exposure: 'outdoor', open: HOURS.park },
-    market: { curves: PROFILES.market, exposure: 'outdoor', open: HOURS.market },
-    temple: { curves: PROFILES.temple, exposure: 'indoor', open: HOURS.temple },
-    stadium: { curves: PROFILES.stadium, exposure: 'outdoor' },
-    station: { curves: PROFILES.station, exposure: 'transit' },
-    monument: { curves: PROFILES.monument, exposure: 'outdoor' },
-    museum: { curves: PROFILES.museum, exposure: 'indoor', open: HOURS.museum },
-    palace: { curves: PROFILES.palace, exposure: 'indoor', open: HOURS.palace },
-    fort: { curves: PROFILES.heritage, exposure: 'outdoor', open: HOURS.heritage },
-    stepwell: { curves: PROFILES.heritage, exposure: 'outdoor', open: HOURS.heritage },
-    heritage: { curves: PROFILES.heritage, exposure: 'outdoor', open: HOURS.heritage },
-    lake: { curves: PROFILES.lake, exposure: 'outdoor', open: HOURS.lake },
-    nature: { curves: PROFILES.nature, exposure: 'outdoor', open: HOURS.heritage },
-    mosque: { curves: PROFILES.temple, exposure: 'indoor', open: HOURS.temple },
-    campus: { curves: PROFILES.campus, exposure: 'outdoor' },
-  };
+export const KIND_DEFAULTS: Record<
+  PlaceKind,
+  { curves: Curves; exposure: Exposure; open?: SlotWindow }
+> = {
+  beach: { curves: PROFILES.seaFace, exposure: 'outdoor' },
+  mall: { curves: PROFILES.mall, exposure: 'indoor', open: HOURS.mall },
+  park: { curves: PROFILES.park, exposure: 'outdoor', open: HOURS.park },
+  market: { curves: PROFILES.market, exposure: 'outdoor', open: HOURS.market },
+  temple: { curves: PROFILES.temple, exposure: 'indoor', open: HOURS.temple },
+  stadium: { curves: PROFILES.stadium, exposure: 'outdoor' },
+  station: { curves: PROFILES.station, exposure: 'transit' },
+  monument: { curves: PROFILES.monument, exposure: 'outdoor' },
+  museum: { curves: PROFILES.museum, exposure: 'indoor', open: HOURS.museum },
+  palace: { curves: PROFILES.palace, exposure: 'indoor', open: HOURS.palace },
+  fort: { curves: PROFILES.heritage, exposure: 'outdoor', open: HOURS.heritage },
+  stepwell: { curves: PROFILES.heritage, exposure: 'outdoor', open: HOURS.heritage },
+  heritage: { curves: PROFILES.heritage, exposure: 'outdoor', open: HOURS.heritage },
+  lake: { curves: PROFILES.lake, exposure: 'outdoor', open: HOURS.lake },
+  nature: { curves: PROFILES.nature, exposure: 'outdoor', open: HOURS.heritage },
+  mosque: { curves: PROFILES.temple, exposure: 'indoor', open: HOURS.temple },
+  campus: { curves: PROFILES.campus, exposure: 'outdoor' },
+};
 
 /**
  * An imported place as a destination. Its size and how full it gets follow how well known it is

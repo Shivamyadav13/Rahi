@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
 import { api, type AnalyticsResponse } from '@/lib/api';
 import styles from './admin.module.css';
+import { AddPlaces } from './AddPlaces';
 
 /** A read-only overview: visits, which services are set up, and what is in the catalogue. */
 export function Admin() {
@@ -82,6 +83,7 @@ export function Admin() {
       ) : (
         <p>Service status is unavailable.</p>
       )}
+      <AddPlaces adminKey={key} />
       <h2>Cities and places</h2>
       <input
         aria-label="Search cities and places"
