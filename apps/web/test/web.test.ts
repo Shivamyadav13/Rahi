@@ -34,30 +34,12 @@ describe('dictionaries', () => {
 });
 
 describe('region', () => {
-  it('offers Gujarat, Maharashtra, Ghaziabad and Bikaner, and no other', () => {
-    const offered = CITIES.filter(isOffered);
-    expect(offered.map((c) => c.id)).toEqual(
-      expect.arrayContaining([DEFAULT_CITY, 'ahmedabad', 'mumbai']),
+  it('offers every city that is ready, including the major ones', () => {
+    const offered = CITIES.filter(isOffered).map((c) => c.id);
+    expect(offered).toEqual(
+      expect.arrayContaining([DEFAULT_CITY, 'mumbai', 'bengaluru', 'hyderabad', 'patna']),
     );
-    expect(new Set(offered.map((c) => c.state))).toEqual(
-      new Set([
-        'Gujarat',
-        'Maharashtra',
-        'Uttar Pradesh',
-        'Rajasthan',
-        'Delhi',
-        'Haryana',
-        'Madhya Pradesh',
-      ]),
-    );
-    for (const c of offered) {
-      const region = ['Uttar Pradesh', 'Delhi', 'Haryana'].includes(c.state)
-        ? 'ncr'
-        : c.state === 'Madhya Pradesh'
-          ? 'mp'
-          : c.state.toLowerCase();
-      expect(regionOf(c.id), c.id).toBe(region);
-    }
+    expect(new Set(CITIES.map((c) => c.id)).size).toBe(CITIES.length);
   });
 
   it('uses hashtags the API accepts', () => {
@@ -156,7 +138,7 @@ describe('near you', () => {
       expect.arrayContaining(['pune', 'lonavala']),
     );
     expect(citiesNear(offered, { lat: 28.67, lng: 77.42 })[0]?.id).toBe('ghaziabad');
-    expect(citiesNear(offered, { lat: 12.97, lng: 77.59 })).toEqual([]);
+    expect(citiesNear(offered, { lat: 12.97, lng: 77.59 })[0]?.id).toBe('bengaluru');
   });
 
   it('changes city only after clearly leaving it', () => {

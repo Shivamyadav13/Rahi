@@ -138,7 +138,7 @@ describe('POST /journey', () => {
     expect(await code(juhuQuery(1, { origin: { lat: 28.6, lng: 77.2 } }))).toBe(
       'origin_out_of_city',
     );
-    expect(await code(juhuQuery(1, { cityId: 'kolkata' }))).toBe('not_found');
+    expect(await code(juhuQuery(1, { cityId: 'atlantis' }))).toBe('not_found');
     expect(await code(juhuQuery(1, { destinationId: 'no-such-place' }))).toBe('not_found');
     expect(await code(juhuQuery(1, { flexMins: 45 }))).toBe('invalid_input');
     expect(await code(juhuQuery(1, { deviceId: 'not-a-uuid' }))).toBe('invalid_input');
@@ -224,7 +224,7 @@ describe('GET /map', () => {
 
   it('validates the city and the hours', async () => {
     const { get } = testApi();
-    expect((await get('/map?cityId=kolkata')).status).toBe(404);
+    expect((await get('/map?cityId=atlantis')).status).toBe(404);
     expect((await get('/map?cityId=mumbai&hours=99')).status).toBe(400);
   });
 });

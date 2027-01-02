@@ -1,4 +1,5 @@
 import type { City } from '@rahi/core';
+import { MAJOR_CITIES } from './majorCities';
 import { GUJARAT_AREAS } from './gujaratAreas';
 import { MAHARASHTRA_CITIES } from './maharashtra';
 
@@ -87,6 +88,7 @@ const GUJARAT_CITIES: readonly City[] = [
 ].map((city) => ({ ...city, state: 'Gujarat' }) as City);
 
 export const CITIES: readonly City[] = [
+  ...MAJOR_CITIES,
   ...GUJARAT_CITIES,
   ...GUJARAT_AREAS,
   {
@@ -294,8 +296,8 @@ export const CITIES: readonly City[] = [
     state: 'West Bengal',
     lat: 22.5726,
     lng: 88.3639,
-    modes: [],
-    status: 'coming_soon',
+    modes: ['road'],
+    status: 'starter',
   },
   {
     id: 'hyderabad',
@@ -330,7 +332,7 @@ export const CITIES: readonly City[] = [
     state: 'Kerala',
     lat: 9.9312,
     lng: 76.2673,
-    modes: [],
-    status: 'coming_soon',
+    modes: ['road'],
+    status: 'starter',
   },
 ];

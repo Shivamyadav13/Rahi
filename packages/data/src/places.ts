@@ -1,3 +1,4 @@
+import { MAJOR_PLACES } from './majorCities';
 import type { Curves, Exposure, Place, PlaceKind, SlotWindow } from '@rahi/core';
 import { HOURS, PROFILES } from './curves';
 import { GUJARAT, MAHARASHTRA, MUMBAI, type PlaceMedia } from './gujarat';
@@ -76,6 +77,7 @@ const rows = (list: readonly Row[]): PlaceSeed[] =>
 
 /** More destinations, added in the compact form. Coordinates are the main entrance or centre. */
 const MORE: Record<string, readonly Row[]> = {
+  ...MAJOR_PLACES,
   ajmer: [
     ['ajmer-sharif-dargah', 'Ajmer Sharif Dargah', 'heritage', 26.4561, 74.6282, 300, 20],
     ['ana-sagar-lake', 'Ana Sagar Lake', 'lake', 26.475, 74.624, 300, 20],

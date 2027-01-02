@@ -41,6 +41,8 @@ const METRO: Record<string, readonly [number, number]> = {
   lucknow: [10, 60],
   kochi: [10, 60],
   agra: [10, 20],
+  patna: [15, 30],
+  kanpur: [10, 30],
 };
 
 /** A metro ticket estimate by distance, or null where the city has no metro. */

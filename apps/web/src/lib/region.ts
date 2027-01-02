@@ -1,7 +1,7 @@
 /** Rahi covers Gujarat, Maharashtra, Ghaziabad and Bikaner. Other cities stay in the data and API but are not offered. */
 export const DEFAULT_CITY = 'vadodara';
 
-export type Region = 'gujarat' | 'maharashtra' | 'ncr' | 'rajasthan' | 'mp';
+export type Region = 'gujarat' | 'maharashtra' | 'ncr' | 'rajasthan' | 'mp' | 'other';
 
 /** Gujarat's cities, by id; every other city the app offers is in Maharashtra (a test checks). */
 const GUJARAT = new Set([
@@ -47,6 +47,7 @@ const GUJARAT = new Set([
 ]);
 
 const NCR = new Set([
+  'kanpur',
   'agra',
   'lucknow',
   'varanasi',
@@ -64,26 +65,33 @@ const NCR = new Set([
 ]);
 const RAJASTHAN = new Set(['jaipur', 'jodhpur', 'udaipur', 'jaisalmer', 'ajmer', 'bikaner']);
 
+const OTHER = new Set([
+  'patna',
+  'chandigarh',
+  'amritsar',
+  'bhubaneswar',
+  'guwahati',
+  'ranchi',
+  'raipur',
+  'visakhapatnam',
+  'thiruvananthapuram',
+  'bengaluru',
+  'chennai',
+  'kolkata',
+  'hyderabad',
+  'kochi',
+]);
+
 export const regionOf = (cityId: string): Region => {
-  if (cityId === 'sehore') return 'mp';
+  if (['sehore', 'bhopal', 'indore'].includes(cityId)) return 'mp';
+  if (OTHER.has(cityId)) return 'other';
   if (RAJASTHAN.has(cityId)) return 'rajasthan';
   if (NCR.has(cityId)) return 'ncr';
   return GUJARAT.has(cityId) ? 'gujarat' : 'maharashtra';
 };
 
-export function isOffered(city: { state: string; status: string }): boolean {
-  return (
-    city.status !== 'coming_soon' &&
-    [
-      'Gujarat',
-      'Maharashtra',
-      'Uttar Pradesh',
-      'Rajasthan',
-      'Delhi',
-      'Haryana',
-      'Madhya Pradesh',
-    ].includes(city.state)
-  );
+export function isOffered(city: { status: string }): boolean {
+  return city.status !== 'coming_soon';
 }
 
 /** Hashtags people post a city's hidden gems under, the main one first. All are on the API's list. */
@@ -102,6 +110,7 @@ const REGION_TAGS: Record<Region, readonly string[]> = {
   ncr: [],
   rajasthan: [],
   mp: [],
+  other: [],
 };
 /** Some regions share one hashtag between their cities. */
 const KONKAN = new Set(['alibag', 'raigad', 'dapoli', 'ratnagiri', 'sindhudurg']);

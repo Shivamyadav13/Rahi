@@ -1,3 +1,4 @@
+import { MAJOR_ROADS } from './majorCities';
 import type { Corridor, CorridorMode, Curves, PeakTag, SlotWindow, Stop } from '@rahi/core';
 import { HOURS, PROFILES } from './curves';
 import { GUJARAT_AREA_ROADS } from './gujaratAreas';
@@ -852,6 +853,14 @@ export const CORRIDORS: readonly Corridor[] = [
     s('Vasant Kunj', 28.52, 77.158),
   ]),
   ...GUJARAT_CORRIDORS(),
+  ...MAJOR_ROADS.map(([cityId, id, name, stops]) =>
+    road(
+      cityId,
+      id,
+      name,
+      stops.map(([stop, lat, lng]) => s(stop, lat, lng)),
+    ),
+  ),
 ];
 
 /**
