@@ -65,6 +65,7 @@ export function Finale() {
           <div className={styles.footerBar}>
             <nav aria-label="Footer">
               <Link href="/app/">Use Rahi in the browser</Link>
+              <Link href="/privacy/">Privacy</Link>
               <a href={APK_URL} download>
                 Android app
               </a>
