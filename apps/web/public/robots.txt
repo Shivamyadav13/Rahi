@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /insights/
+Disallow: /admin/
 Disallow: /api/
 
 Sitemap: https://rahi-cg.vercel.app/sitemap.xml
