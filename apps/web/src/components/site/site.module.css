@@ -697,3 +697,110 @@
     transition: none !important;
   }
 }
+
+/* Map and crowd theme: a night street map up top, signal colours below. */
+.site {
+  --navy: #170f3d;
+  --teal: #4b2ee8;
+  --muted: #5d5880;
+  background: #f4f2ff;
+}
+.header,
+.hero {
+  max-width: none;
+  padding-left: max(24px, calc((100% - 1156px) / 2));
+  padding-right: max(24px, calc((100% - 1156px) / 2));
+}
+.header {
+  background: #170f3d;
+}
+.header .brand,
+.header .nav a:not(.navCta),
+.menuButton {
+  color: #fff;
+}
+.header .navCta {
+  background: #ffb703;
+  color: #170f3d;
+}
+@media (max-width: 800px) {
+  .nav {
+    background: #170f3d;
+  }
+}
+.hero {
+  background:
+    repeating-linear-gradient(28deg, transparent 0 70px, rgb(255 255 255 / 5%) 70px 78px),
+    repeating-linear-gradient(-62deg, transparent 0 96px, rgb(255 255 255 / 5%) 96px 104px),
+    #170f3d;
+  color: #fff;
+}
+.hero h1 {
+  color: #fff;
+}
+.hero h1 em,
+.hero .eyebrow {
+  color: #ffb703;
+}
+.hero .heroText,
+.hero .trustLine,
+.hero .heroBottom {
+  color: #c9c4e8;
+}
+.hero .trustLine svg {
+  color: #35d07f;
+}
+.hero .primaryButton {
+  background: #ffb703;
+  color: #170f3d;
+}
+.hero .secondaryButton {
+  color: #fff;
+}
+.hero .visual {
+  background: none;
+  filter: drop-shadow(0 0 40px rgb(75 46 232 / 60%));
+}
+.featureSection {
+  background: #f4f2ff;
+}
+.featureCard {
+  border: 0;
+  border-top: 7px solid #35d07f;
+  box-shadow: 0 14px 34px rgb(23 15 61 / 10%);
+}
+.featureCard:nth-child(3n + 2) {
+  border-top-color: #ffb703;
+}
+.featureCard:nth-child(3n) {
+  border-top-color: #e5383b;
+}
+.featureIcon {
+  background: #170f3d;
+  color: #ffb703;
+}
+.placeCard {
+  border-radius: 24px;
+  border-bottom: 7px solid #ffb703;
+}
+.hero .visual > div {
+  color: #170f3d;
+}
+.hero .visual > div * {
+  color: revert-layer;
+}
+.hero .visual h2,
+.hero .visual h3,
+.hero .visual strong {
+  color: #170f3d;
+}
+.hero .visual > .floatingLabel,
+.hero .visual > .floatingLabel * {
+  background-color: #ffb703;
+  color: #170f3d;
+}
+.hero .visual > .miniBadge,
+.hero .visual > .miniBadge * {
+  background-color: #fff;
+  color: #170f3d;
+}
