@@ -6,8 +6,8 @@ The Android app is the `/app` planner from `apps/web`, exported as static files 
 
 |                   |                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------- |
-| Package (release) | `com.rahi.app`                                                                    |
-| Package (debug)   | `com.rahi.app.debug`, labelled "Rahi (debug)"; installs next to the release app  |
+| Package (release) | `com.rahi.app`                                                                     |
+| Package (debug)   | `com.rahi.app.debug`, labelled "Rahi (debug)"; installs next to the release app    |
 | Min / target SDK  | 24 (Android 7.0) / 36                                                              |
 | Permissions       | Internet, location (for "from current location"), vibrate (haptic tick on reports) |
 

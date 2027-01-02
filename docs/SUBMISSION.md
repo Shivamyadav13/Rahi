@@ -1,10 +1,10 @@
 # Submission
 
-| Requirement                                       | Where                                                                                                                                                                                                                                     |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Idea brief: the problem and the proposed solution | [docs/IDEA_BRIEF.md](IDEA_BRIEF.md)                                                                                                                                                                                                       |
-| Build summary: the development process            | [docs/BUILD_SUMMARY.md](BUILD_SUMMARY.md)                                                                                                                                                                                                 |
-| Code repository                                   | <https://github.com/Shivamyadav13/Rahi>                                                                                                                                                                                                    |
+| Requirement                                       | Where                                     |
+| ------------------------------------------------- | ----------------------------------------- |
+| Idea brief: the problem and the proposed solution | [docs/IDEA_BRIEF.md](IDEA_BRIEF.md)       |
+| Build summary: the development process            | [docs/BUILD_SUMMARY.md](BUILD_SUMMARY.md) |
+| Code repository                                   | <https://github.com/Shivamyadav13/Rahi>   |
 
 **Try it**
 

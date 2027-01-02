@@ -8,7 +8,7 @@ Production runs on **Vercel** with **Upstash Redis**, in **Mumbai (bom1)**, clos
 
 | Component                                                 | Role                                                                                          | Why                                                                                                                                                                                                                                            |
 | --------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Vercel** (project `rahi`, root `apps/web`)             | Serves the story site (`/`), the planner PWA (`/app`) and the API (`/api`)                    | One deployment for pages and API, a global CDN with HTTPS, and functions pinned to Mumbai so API calls stay close to riders.                                                                                                                   |
+| **Vercel** (project `rahi`, root `apps/web`)              | Serves the story site (`/`), the planner PWA (`/app`) and the API (`/api`)                    | One deployment for pages and API, a global CDN with HTTPS, and functions pinned to Mumbai so API calls stay close to riders.                                                                                                                   |
 | **Vercel Functions** (Node.js, `bom1`)                    | All API routes, through one Next.js route handler (`apps/web/src/app/api/[...path]/route.ts`) | Pay per use suits spiky traffic: quiet at 3 AM, heavy at 6 PM, very heavy on festival days. Fluid compute reuses warm instances.                                                                                                               |
 | **Upstash Redis** (Vercel Marketplace, Mumbai, free plan) | Counters, per-device markers, rate limits, route cache, weather, stats                        | Atomic `HINCRBY` counters make concurrent reports safe without locks. `SET NX` gives "one report per device per slot". **Every user-generated key has an absolute expiry (`EXPIREAT`)**, which is how the 72-hour privacy promise is enforced. |
 | **Open-Meteo**                                            | Hourly rain forecast per city                                                                 | Free, no key. It is refreshed in the background at most every 30 minutes, triggered by traffic, with a Redis lock so only one instance refreshes, so requests never wait on it.                                                                |
@@ -76,15 +76,15 @@ At pilot scale the whole stack runs on free plans. At city scale the cost grows 
 
 The original serverless stack in `infra/template.yaml` still deploys with the SAM CLI (see the README):
 
-| Service                                   | Role                                                                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
-| AWS Amplify Hosting                       | Static Next.js export (story + PWA), CI from GitHub                                         |
-| API Gateway (HTTP API)                    | Public JSON API, CORS, throttling (burst 50, 25 req/s)                                      |
+| Service                                  | Role                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------- |
+| AWS Amplify Hosting                      | Static Next.js export (story + PWA), CI from GitHub                                         |
+| API Gateway (HTTP API)                   | Public JSON API, CORS, throttling (burst 50, 25 req/s)                                      |
 | AWS Lambda (`rahi-api`, Node 22, arm64)  | All API routes                                                                              |
 | Amazon DynamoDB (`RahiTable`, on-demand) | Counters and markers, with TTL enforcing the 72-hour promise                                |
-| Amazon EventBridge Scheduler              | Runs `rahi-refresh` (weather) every 30 minutes                                             |
-| Amazon Location Service                   | Optional traffic-aware road times (`TrafficProvider=amazon`), cached 10 min per origin cell |
-| Amazon CloudWatch, AWS Budgets            | JSON logs, dashboard, 5xx alarm; a $1 monthly budget alert                                  |
+| Amazon EventBridge Scheduler             | Runs `rahi-refresh` (weather) every 30 minutes                                              |
+| Amazon Location Service                  | Optional traffic-aware road times (`TrafficProvider=amazon`), cached 10 min per origin cell |
+| Amazon CloudWatch, AWS Budgets           | JSON logs, dashboard, 5xx alarm; a $1 monthly budget alert                                  |
 
 ## Roadmap
 

@@ -52,10 +52,7 @@ export const NUDGE_LINES: Record<
         'Breakfast plan or travel plan? 🍽️',
         'Do both. The good poha is always next to a good fort.',
       ],
-      [
-        'Station pe kitni rahi hogi? 🚉',
-        'Rahi has a guess. It’s better than “chal, dekh lenge”.',
-      ],
+      ['Station pe kitni rahi hogi? 🚉', 'Rahi has a guess. It’s better than “chal, dekh lenge”.'],
       [
         'Morning walk, but make it a trip 🚶',
         'Same steps. Better background. Fewer colony aunties.',
@@ -139,14 +136,8 @@ export const NUDGE_LINES: Record<
       ['Garba, mela ya market? 🎡', 'Go for the fun. Not to get pushed for free.'],
       ['Queue mein dosti ho gayi? 🤝', 'Lovely. Next time, meet people somewhere without a queue.'],
       ['Rahi se bachna hai? 😎', 'Ask Rahi. Yes, we see the irony.'],
-      [
-        'Weekend trip loading… 🔄',
-        'Stuck at 99%: “time kya rakhein?” Rahi knows the quiet hours.',
-      ],
-      [
-        'Selfie lene ki jagah nahi? 🤳',
-        'Wrong place, wrong hour. Rahi can fix at least the hour.',
-      ],
+      ['Weekend trip loading… 🔄', 'Stuck at 99%: “time kya rakhein?” Rahi knows the quiet hours.'],
+      ['Selfie lene ki jagah nahi? 🤳', 'Wrong place, wrong hour. Rahi can fix at least the hour.'],
       ['Lake ke paas shaam 🌊', 'The lake is calm. The parking isn’t. Check the hour first.'],
       ['Chowpatty ka hisaab 🌽', '1 bhutta, 1 sunset, 4,000 people. Try a quieter hour.'],
       ['Office se seedha trip? 💼', 'Formal shoes on a fort. Legendary photo. Do it.'],

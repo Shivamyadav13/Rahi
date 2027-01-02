@@ -18,10 +18,7 @@ const WEB = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = resolve(WEB, '../..');
 const ANDROID = join(WEB, 'android');
 const RELEASE = join(REPO, 'release');
-const SITE_URL = (process.env.RAHI_SITE_URL ?? 'https://rahi-cg.vercel.app').replace(
-  /\/+$/,
-  '',
-);
+const SITE_URL = (process.env.RAHI_SITE_URL ?? 'https://rahi-cg.vercel.app').replace(/\/+$/, '');
 const API_URL = (process.env.RAHI_API_URL ?? `${SITE_URL}/api`).replace(/\/+$/, '');
 const win = process.platform === 'win32';
 
@@ -114,15 +111,7 @@ function install() {
     // Debug builds install as com.rahi.app.debug, next to the release app.
     run(
       adb(),
-      [
-        '-s',
-        serial,
-        'shell',
-        'am',
-        'start',
-        '-n',
-        'com.rahi.app.debug/com.rahi.app.MainActivity',
-      ],
+      ['-s', serial, 'shell', 'am', 'start', '-n', 'com.rahi.app.debug/com.rahi.app.MainActivity'],
       { shell: false },
     );
   }

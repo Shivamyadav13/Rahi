@@ -169,8 +169,8 @@ export function DownloadPanel({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
       </div>
 
       <p className={styles.note} data-unknown-only>
-        On an iPhone or iPad? Rahi is on Android only for now.{' '}
-        <a href={DEMO_URL}>Watch the demo</a> to see how it works.
+        On an iPhone or iPad? Rahi is on Android only for now. <a href={DEMO_URL}>Watch the demo</a>{' '}
+        to see how it works.
       </p>
     </div>
   );

@@ -116,8 +116,8 @@ export function Postcards() {
             Postcards from the quiet side.
           </h2>
           <p className={styles.lede}>
-            Drag them around. Each one is a place across Gujarat and Maharashtra, with the time
-            Rahi would send you.
+            Drag them around. Each one is a place across Gujarat and Maharashtra, with the time Rahi
+            would send you.
           </p>
         </div>
       </div>

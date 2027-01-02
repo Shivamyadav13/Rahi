@@ -265,7 +265,10 @@ export function createService({
     const destination = getPlace(body.destinationId);
     // Any open city can be the destination; the start stays in or around the chosen city.
     const goal = destination && getCity(destination.cityId);
-    const area = [...travelArea(city.id), ...(goal && goal.status !== 'coming_soon' ? [goal.id] : [])];
+    const area = [
+      ...travelArea(city.id),
+      ...(goal && goal.status !== 'coming_soon' ? [goal.id] : []),
+    ];
     if (!destination || !area.includes(destination.cityId)) {
       throw notFound(`No destination "${body.destinationId}" in ${city.name}.`);
     }

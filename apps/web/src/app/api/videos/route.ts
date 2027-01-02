@@ -26,8 +26,9 @@ const secondsOf = (iso: string) => {
 // Cached by city, not by URL, so added query text cannot force another paid search.
 const search = unstable_cache(
   async (id: string) => {
-    const city = getCity(id)!;
-    const key = process.env.YOUTUBE_API_KEY!;
+    const city = getCity(id);
+    if (!city) throw new Error('Unknown city');
+    const key = process.env.YOUTUBE_API_KEY ?? '';
     const params = new URLSearchParams({
       part: 'id',
       type: 'video',

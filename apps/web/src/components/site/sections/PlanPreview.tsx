@@ -51,8 +51,8 @@ export function PlanPreview() {
           One clear answer.
         </h2>
         <p className={styles.lede}>
-          Tell Rahi where you’re going and roughly when. It checks how full every way there will
-          be, and the place itself, then gives you one time and one way to go.
+          Tell Rahi where you’re going and roughly when. It checks how full every way there will be,
+          and the place itself, then gives you one time and one way to go.
         </p>
         <ol className={add.steps}>
           <li>

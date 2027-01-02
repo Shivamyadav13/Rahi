@@ -13,7 +13,6 @@
 
 [**Open the app**](https://rahi-cg.vercel.app/app/) · [Story site](https://rahi-cg.vercel.app) · [Android APK](https://github.com/Shivamyadav13/Rahi/releases/latest/download/rahi.apk) · [Docs](#documentation)
 
-
 </div>
 
 ---
@@ -51,7 +50,6 @@ Place data comes from Wikidata and Wikipedia, and every photo is a freely licens
 
 ## How it works
 
-
 1. **Forecast.** Every place and transport corridor has a modelled crowd curve for each half hour of a weekday and a weekend. Weather and holidays adjust it (rain fills trains and empties beaches). Rider reports are blended in with weight _n/(n+3)_, and plans, handed-out suggestions and views add demand.
 2. **Score.** Every _(mode × departure time)_ option gets a score: `0.5 × crowd on board + 0.3 × traffic delay + 0.2 × crowd on arrival`, plus effort and rain penalties for walking and cycling.
 3. **Pick, never argmax.** Options close to the best (within 0.15) that aren't packed on board form a pool. One is drawn with probability ∝ _room² × closeness_, seeded by an anonymous device id. The same person keeps the same advice; different people are spread out.
@@ -61,15 +59,14 @@ Place data comes from Wikidata and Wikipedia, and every photo is a freely licens
 
 `pnpm simulate` sends 150 people to Juhu Beach for 6 PM on a Saturday:
 
-| Scenario                                    | Peak crowd |
-| ------------------------------------------- | ---------- |
-| A "same answer for everyone" app            | **96%**    |
+| Scenario                                   | Peak crowd |
+| ------------------------------------------ | ---------- |
+| A "same answer for everyone" app           | **96%**    |
 | Rahi (anti-herd suggestions with feedback) | **79%**    |
 
 No new trains or roads are needed; it's just better timing.
 
 ## Architecture
-
 
 One TypeScript core serves every surface. The API is a single router that runs as a Next.js route handler on Vercel, as AWS Lambda, or locally. The Android app ships the planner as a static export and calls the same API.
 

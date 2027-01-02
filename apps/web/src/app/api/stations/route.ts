@@ -18,7 +18,8 @@ const reply = (stations: { name: string; lat: number; lng: number }[], seconds: 
 
 const lookup = unstable_cache(
   async (id: string) => {
-    const city = getCity(id)!;
+    const city = getCity(id);
+    if (!city) throw new Error('Unknown city');
     const around = `(around:30000,${city.lat},${city.lng})`;
     const query = `[out:json][timeout:20];(node["railway"="station"]["station"~"subway|light_rail|monorail"]${around};node["railway"="station"]["subway"="yes"]${around};);out;`;
     const res = await fetch('https://overpass-api.de/api/interpreter', {

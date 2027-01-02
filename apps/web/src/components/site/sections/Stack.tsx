@@ -126,8 +126,8 @@ export function Stack() {
             Pick your hour.
           </h2>
           <p className={styles.lede}>
-            Same place, different time, a completely different day. Every place in Rahi comes with
-            a crowd forecast for each half hour, so you can choose the quiet one.
+            Same place, different time, a completely different day. Every place in Rahi comes with a
+            crowd forecast for each half hour, so you can choose the quiet one.
           </p>
         </div>
         <Link href="/app/" className={`${styles.btn} ${styles.btnDark}`}>

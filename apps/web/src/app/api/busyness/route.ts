@@ -20,7 +20,9 @@ const week = unstable_cache(
     });
     const body = await res.json().catch(() => ({}));
     // Never pass the key on, even if BestTime repeats it in a message.
-    const said = String(body.message ?? '').replace(/pri_\w+/g, 'pri_***').slice(0, 300);
+    const said = String(body.message ?? '')
+      .replace(/pri_\w+/g, 'pri_***')
+      .slice(0, 300);
     // "No such venue" is remembered so it is not paid for again; other failures are retried.
     if (res.status === 404) return { week: null, reason: `BestTime 404: ${said}` };
     if (!res.ok) throw new Error(`BestTime ${res.status}: ${said}`);

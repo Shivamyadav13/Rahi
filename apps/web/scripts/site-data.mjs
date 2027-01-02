@@ -26,10 +26,7 @@ function nextSunday() {
 }
 
 const date = process.argv[2] ?? nextSunday();
-const api = (process.argv[3] ?? process.env.RAHI_API ?? 'http://localhost:8787').replace(
-  /\/$/,
-  '',
-);
+const api = (process.argv[3] ?? process.env.RAHI_API ?? 'http://localhost:8787').replace(/\/$/, '');
 
 /** Every place the website draws a crowd-by-hour strip for. */
 const PLACES = [

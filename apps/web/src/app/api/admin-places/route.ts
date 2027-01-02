@@ -1,16 +1,8 @@
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { PLACE_KINDS, getCity, getPlace } from '@rahi/data';
+import { isAdmin as allowed } from '@/lib/adminAuth';
 import { listPlaces, removePlace, savePlace } from '@/lib/customPlaces';
 
 export const dynamic = 'force-dynamic';
-
-const digest = (value: string) => createHash('sha256').update(value).digest();
-
-function allowed(request: Request): boolean {
-  const key = process.env.ANALYTICS_KEY?.trim();
-  const given = request.headers.get('x-admin-key') ?? '';
-  return Boolean(key) && timingSafeEqual(digest(given), digest(key ?? ''));
-}
 
 const fail = (error: string, status = 400) => Response.json({ error }, { status });
 

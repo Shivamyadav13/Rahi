@@ -291,9 +291,7 @@ export function PlaceDetail({
                     </div>
                     <div className={styles.stat}>
                       <span className={styles.eyebrow}>{t('place.bestTime')}</span>
-                      <strong>
-                        {usualQuietest ? clockLabel(usualQuietest.slot * 30) : '–'}
-                      </strong>
+                      <strong>{usualQuietest ? clockLabel(usualQuietest.slot * 30) : '–'}</strong>
                       {usualQuietest ? (
                         <span className={styles.hint}>{usualQuietest.value}%</span>
                       ) : null}
@@ -305,33 +303,33 @@ export function PlaceDetail({
 
               {usual ? null : place.forecast ? (
                 <>
-                <p className={styles.hint}>{t('place.estimated')}</p>
-                <motion.div className={styles.statGrid} {...reveal}>
-                  <div className={styles.stat}>
-                    <span className={styles.eyebrow}>{t('place.now')}</span>
-                    {current && current.occ > 0.02 ? (
+                  <p className={styles.hint}>{t('place.estimated')}</p>
+                  <motion.div className={styles.statGrid} {...reveal}>
+                    <div className={styles.stat}>
+                      <span className={styles.eyebrow}>{t('place.now')}</span>
+                      {current && current.occ > 0.02 ? (
+                        <strong>
+                          <i
+                            className={styles.dot}
+                            style={{ background: LEVEL_COLOR[current.level] }}
+                          />
+                          {t(`street.${current.level}`)}
+                        </strong>
+                      ) : (
+                        <strong>{slots.length ? t('place.closedNow') : '…'}</strong>
+                      )}
+                      {current && current.occ > 0.02 ? (
+                        <span className={styles.hint}>{pct(current.occ)}</span>
+                      ) : null}
+                    </div>
+                    <div className={styles.stat}>
+                      <span className={styles.eyebrow}>{t('place.bestTime')}</span>
                       <strong>
-                        <i
-                          className={styles.dot}
-                          style={{ background: LEVEL_COLOR[current.level] }}
-                        />
-                        {t(`street.${current.level}`)}
+                        {quietest ? timeLabel(quietest.slot) : slots.length ? '–' : '…'}
                       </strong>
-                    ) : (
-                      <strong>{slots.length ? t('place.closedNow') : '…'}</strong>
-                    )}
-                    {current && current.occ > 0.02 ? (
-                      <span className={styles.hint}>{pct(current.occ)}</span>
-                    ) : null}
-                  </div>
-                  <div className={styles.stat}>
-                    <span className={styles.eyebrow}>{t('place.bestTime')}</span>
-                    <strong>
-                      {quietest ? timeLabel(quietest.slot) : slots.length ? '–' : '…'}
-                    </strong>
-                    {quietest ? <span className={styles.hint}>{pct(quietest.occ)}</span> : null}
-                  </div>
-                </motion.div>
+                      {quietest ? <span className={styles.hint}>{pct(quietest.occ)}</span> : null}
+                    </div>
+                  </motion.div>
                 </>
               ) : (
                 <p className={styles.hint}>{t('place.noForecast')}</p>

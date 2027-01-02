@@ -65,7 +65,13 @@ const GHAZIABAD = ghaziabad.places as PlaceMedia[];
 const BIKANER = bikaner.places as PlaceMedia[];
 
 /** Every place with photos and an introduction. */
-export const MEDIA: readonly PlaceMedia[] = [...GUJARAT, ...MUMBAI, ...MAHARASHTRA, ...GHAZIABAD, ...BIKANER];
+export const MEDIA: readonly PlaceMedia[] = [
+  ...GUJARAT,
+  ...MUMBAI,
+  ...MAHARASHTRA,
+  ...GHAZIABAD,
+  ...BIKANER,
+];
 
 const mediaById = new Map(MEDIA.map((p) => [p.id, p]));
 

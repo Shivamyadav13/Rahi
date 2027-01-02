@@ -24,11 +24,13 @@ export function SearchSelect({
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
   const selected = options.find((o) => o.value === value)?.label ?? '';
   const q = query.trim().toLowerCase();
   const matches = options.filter((o) => o.label.toLowerCase().includes(q));
   const show = () => {
     setQuery('');
+    setActive(0);
     setOpen(true);
   };
   const pick = (next: string) => {
@@ -44,6 +46,7 @@ export function SearchSelect({
         role="combobox"
         aria-expanded={open}
         aria-controls={`${id}-list`}
+        aria-activedescendant={open && matches[active] ? `${id}-option-${active}` : undefined}
         autoComplete="off"
         value={open ? query : selected}
         placeholder={open ? selected || placeholder : placeholder}
@@ -52,21 +55,35 @@ export function SearchSelect({
         onBlur={() => setOpen(false)}
         onChange={(e) => {
           setQuery(e.target.value);
+          setActive(0);
           setOpen(true);
         }}
         onKeyDown={(e) => {
           if (e.key === 'Escape') setOpen(false);
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            const next = Math.max(0, Math.min(matches.length - 1, active + step));
+            setActive(next);
+            setOpen(true);
+            document.getElementById(`${id}-option-${next}`)?.scrollIntoView({ block: 'nearest' });
+          }
           if (e.key === 'Enter') {
             e.preventDefault();
-            if (open && matches[0]) pick(matches[0].value);
+            const chosen = matches[active];
+            if (open && chosen) pick(chosen.value);
           }
         }}
       />
       {open ? (
         <ul id={`${id}-list`} role="listbox">
-          {matches.map((o) => (
+          {matches.map((o, i) => (
+            // The keyboard is handled by the input, which keeps the focus.
+            // eslint-disable-next-line jsx-a11y/click-events-have-key-events
             <li
               key={o.value}
+              id={`${id}-option-${i}`}
+              data-active={i === active}
               role="option"
               aria-selected={o.value === value}
               // Keeps the input focused, so the list is still there when the click lands.
@@ -76,7 +93,7 @@ export function SearchSelect({
               {o.label}
             </li>
           ))}
-          {matches.length === 0 ? <li aria-disabled="true">No match</li> : null}
+          {matches.length === 0 ? <li>No match</li> : null}
         </ul>
       ) : null}
     </div>

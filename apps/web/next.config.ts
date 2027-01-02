@@ -12,6 +12,9 @@ const mobile = process.env.RAHI_TARGET === 'mobile';
 const exported = mobile || process.env.RAHI_TARGET === 'static';
 
 const securityHeaders = [
+  // No other site may show these pages inside a frame.
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
   { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

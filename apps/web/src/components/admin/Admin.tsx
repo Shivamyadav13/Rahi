@@ -3,7 +3,7 @@
 import { CITIES, PLACES } from '@rahi/data';
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import { api, type AnalyticsResponse } from '@/lib/api';
+import type { AnalyticsResponse } from '@/lib/api';
 import styles from './admin.module.css';
 import { AddPlaces } from './AddPlaces';
 
@@ -19,9 +19,14 @@ export function Admin() {
     event.preventDefault();
     setError('');
     try {
-      setData(await api.analytics(key, 30));
       const res = await fetch('/api/admin-status/', { headers: { 'x-admin-key': key } });
-      setStatus(res.ok ? ((await res.json()) as Record<string, boolean>) : null);
+      if (!res.ok) throw new Error('sign in');
+      const body = (await res.json()) as {
+        analytics: AnalyticsResponse;
+        settings: Record<string, boolean>;
+      };
+      setData(body.analytics);
+      setStatus(body.settings);
     } catch {
       setError('Could not sign in. Check the key and your connection.');
     }

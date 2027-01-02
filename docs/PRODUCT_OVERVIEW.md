@@ -32,7 +32,7 @@ The weekend paradox gets its own signal: if many people are checking a weekend s
 | Yatri (Mumbai local)                               | No                | Live train location only  | No           | No                 | No                          |
 | Chalo                                              | No                | BEST buses only           | No           | No                 | No                          |
 | Crowd apps (How Busy?, BestTime, student projects) | Yes               | No                        | No           | No                 | No                          |
-| **Rahi**                                          | **Yes**           | **Local, metro, BEST**    | **Yes**      | **Yes**            | **Yes**                     |
+| **Rahi**                                           | **Yes**           | **Local, metro, BEST**    | **Yes**      | **Yes**            | **Yes**                     |
 
 Every existing app shows every user the same answer. Rahi is the first to combine destination crowd, transit crowd and road traffic into one journey, and to coordinate users so the recommendation stays true.
 

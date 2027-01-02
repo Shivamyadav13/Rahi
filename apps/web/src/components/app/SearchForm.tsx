@@ -105,9 +105,14 @@ export function SearchForm({
   const choices = TRAVEL_CHOICES.filter((mode) => modeAvailable(mode, city?.modes ?? []));
   const flexIndex = Math.max(0, FLEX_STEPS.indexOf(value.flexMins));
 
+  const showStation = Boolean(station) && !value.destinationId;
+
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (canSubmit) onSubmit();
+    // A station has its results on this screen, so the button goes to them.
+    if (showStation) {
+      document.getElementById('station-info')?.scrollIntoView({ behavior: 'smooth' });
+    } else if (canSubmit) onSubmit();
   }
 
   return (
@@ -322,19 +327,21 @@ export function SearchForm({
       <motion.button
         type="submit"
         className={`btn btn-primary ${styles.submit}`}
-        disabled={!canSubmit}
+        disabled={!canSubmit && !showStation}
         whileTap={{ scale: 0.97 }}
       >
         {busy ? t('state.loading') : t('search.submit')}
         <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
       </motion.button>
       {station && !value.destinationId ? (
-        <TripExtras
-          place={station.name.replace(' (Metro)', ' metro station')}
-          cityId={toCity}
-          mode="road"
-          km={value.origin.point ? haversineKm(value.origin.point, station) : 0}
-        />
+        <div id="station-info">
+          <TripExtras
+            place={station.name.replace(' (Metro)', ' metro station')}
+            cityId={toCity}
+            mode="road"
+            km={value.origin.point ? haversineKm(value.origin.point, station) : 0}
+          />
+        </div>
       ) : null}
     </form>
   );

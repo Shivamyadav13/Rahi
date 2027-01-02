@@ -3504,3 +3504,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.combo li[data-active='true'] {
+  background: rgba(127, 127, 127, 0.18);
+}

@@ -21,8 +21,6 @@ const STATE_KEYS = {
   Rajasthan: 'city.rajasthan',
 } as const;
 
-const stateKey = (state: string) => STATE_KEYS[state as keyof typeof STATE_KEYS];
-
 /** Bottom sheet with the offered cities by state, a search, and "use my location" for the nearest. */
 export function CityPicker({
   cities,
@@ -137,7 +135,11 @@ export function CityPicker({
           const list = matches.filter((c) => c.state === state);
           return list.length === 0 ? null : (
             <section key={state}>
-              <h3 className={styles.nearHead}>{stateKey(state) ? t(stateKey(state)!) : state}</h3>
+              <h3 className={styles.nearHead}>
+                {STATE_KEYS[state as keyof typeof STATE_KEYS]
+                  ? t(STATE_KEYS[state as keyof typeof STATE_KEYS])
+                  : state}
+              </h3>
               <div className={styles.cityGrid}>
                 {list.map((c) => (
                   <button
