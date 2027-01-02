@@ -1,0 +1,44 @@
+.banner {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 10px;
+  right: 10px;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px 14px;
+  border-radius: 18px;
+  border-bottom: 5px solid #ffb703;
+  background: #170f3d;
+  color: #fff;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 35%);
+}
+.text {
+  display: grid;
+  flex: 1;
+  min-width: 160px;
+  font-size: 14px;
+}
+.action,
+.later {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.action {
+  background: #ffb703;
+  color: #170f3d;
+}
+.later {
+  background: transparent;
+  color: #c9c4e8;
+}
