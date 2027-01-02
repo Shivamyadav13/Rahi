@@ -1,6 +1,5 @@
 # Demo video (2:55)
 
-**Watch:** <https://youtu.be/PKUdo_GJIs8>
 
 **File:** `media/rahi-demo-full.mp4` (git-ignored, so it is shared separately).
 

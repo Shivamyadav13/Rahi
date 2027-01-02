@@ -7,14 +7,12 @@
 **Crowd-aware journey planning for Indian cities, with advice that doesn't create the crowd it warns about.**
 
 [![Live](https://img.shields.io/badge/live-rahi--cg.vercel.app-c8281e)](https://rahi-cg.vercel.app)
-[![Android](https://img.shields.io/github/v/release/avishrakshe/Rahi?label=android&color=3e7b5a)](https://github.com/avishrakshe/Rahi/releases/latest)
-[![CI](https://github.com/avishrakshe/Rahi/actions/workflows/ci.yml/badge.svg)](https://github.com/avishrakshe/Rahi/actions/workflows/ci.yml)
-[![Demo video](https://img.shields.io/badge/demo-YouTube-red?logo=youtube)](https://youtu.be/PKUdo_GJIs8)
+[![Android](https://img.shields.io/github/v/release/Shivamyadav13/Rahi?label=android&color=3e7b5a)](https://github.com/Shivamyadav13/Rahi/releases/latest)
+[![CI](https://github.com/Shivamyadav13/Rahi/actions/workflows/ci.yml/badge.svg)](https://github.com/Shivamyadav13/Rahi/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1c1b18)](LICENSE)
 
-[**Open the app**](https://rahi.vercel.app/app/) · [Story site](https://rahi.vercel.app) · [Android APK](https://github.com/avishrakshe/Rahi/releases/latest/download/rahi.apk) · [Demo video](https://youtu.be/PKUdo_GJIs8) · [Docs](#documentation)
+[**Open the app**](https://rahi-cg.vercel.app/app/) · [Story site](https://rahi-cg.vercel.app) · [Android APK](https://github.com/Shivamyadav13/Rahi/releases/latest/download/rahi.apk) · [Docs](#documentation)
 
-[![Watch the 2:55 demo on YouTube](docs/images/demo-thumbnail.jpg)](https://youtu.be/PKUdo_GJIs8)
 
 </div>
 
@@ -53,7 +51,6 @@ Place data comes from Wikidata and Wikipedia, and every photo is a freely licens
 
 ## How it works
 
-<p align="center"><img src="docs/images/how-it-works.png" alt="How Rahi works: signals feed a forecast; every mode and departure is scored; a pool of near-best, not-packed options is formed; an anti-herd weighted draw picks your suggestion, which is fed back into the forecast" width="100%"></p>
 
 1. **Forecast.** Every place and transport corridor has a modelled crowd curve for each half hour of a weekday and a weekend. Weather and holidays adjust it (rain fills trains and empties beaches). Rider reports are blended in with weight _n/(n+3)_, and plans, handed-out suggestions and views add demand.
 2. **Score.** Every _(mode × departure time)_ option gets a score: `0.5 × crowd on board + 0.3 × traffic delay + 0.2 × crowd on arrival`, plus effort and rain penalties for walking and cycling.
@@ -73,7 +70,6 @@ No new trains or roads are needed; it's just better timing.
 
 ## Architecture
 
-<p align="center"><img src="docs/images/architecture.png" alt="Architecture: web app, story site and Android app call one API route handler on Vercel in Mumbai, which runs the @rahi/core forecast and recommender over @rahi/data, with Upstash Redis for storage and Open-Meteo for weather" width="100%"></p>
 
 One TypeScript core serves every surface. The API is a single router that runs as a Next.js route handler on Vercel, as AWS Lambda, or locally. The Android app ships the planner as a static export and calls the same API.
 
@@ -105,7 +101,7 @@ docs/                  Idea brief, build summary, architecture, product overview
 **Requirements:** Node.js 22+ and pnpm 11.
 
 ```bash
-git clone https://github.com/avishrakshe/Rahi.git
+git clone https://github.com/Shivamyadav13/Rahi.git
 cd Rahi
 pnpm install
 cp apps/web/.env.example apps/web/.env.local

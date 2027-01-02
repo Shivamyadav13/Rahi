@@ -5,7 +5,7 @@
  * each release attaches its APK under the fixed name rahi.apk (as well as the versioned one).
  */
 /** The 2:55 demo video. */
-export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || 'https://youtu.be/PKUdo_GJIs8';
+export const DEMO_URL = process.env.NEXT_PUBLIC_DEMO_URL || REPO_URL;
 
 export const APK_URL =
   process.env.NEXT_PUBLIC_APK_URL ?? `${REPO_URL}/releases/latest/download/rahi.apk`;

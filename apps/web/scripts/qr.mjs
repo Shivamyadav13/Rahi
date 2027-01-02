@@ -15,7 +15,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const URL_ = process.argv[2] ?? 'https://main.d1wb2qr7fuqyh3.amplifyapp.com/#download';
+const URL_ = process.argv[2] ?? 'https://rahi-cg.vercel.app/#download';
 const OUT = resolve(process.argv[3] ?? join(here, '..', 'public', 'qr', 'download.svg'));
 
 // ---------- Tables (ISO/IEC 18004, Table 9) ----------
