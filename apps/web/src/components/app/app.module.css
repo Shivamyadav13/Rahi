@@ -3628,3 +3628,16 @@
     height: 64px;
   }
 }
+
+/* The app column is narrow even on a laptop, so lists and prices stay one per row. */
+@media (min-width: 900px) {
+  .list,
+  .extras {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.list .rowText strong {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
